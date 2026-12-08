@@ -18,7 +18,7 @@ export {
 } from "@walkscape-community/gear-optimizer";
 
 // Bump whenever the RecipeBook shape changes, so cached copies on devices refresh.
-export const RECIPE_BOOK_SCHEMA = 39;
+export const RECIPE_BOOK_SCHEMA = 40;
 
 export interface ValueRange {
   min: number;
@@ -86,6 +86,7 @@ export interface RecipeView {
   icon: string;
   skills: SkillLevel[];
   service: RecipeService | null;
+  blueprints: ItemSummary[];
   materials: RecipeItem[][];
   outputs: RecipeItem[];
   xp: XpReward[];

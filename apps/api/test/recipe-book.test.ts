@@ -8,10 +8,12 @@ import {
   lowestSkillLevels,
   findRecipesByOutput,
   findRecipesByMaterial,
+  findRecipesByBlueprint,
   searchActivities,
   searchRecipes,
   words,
   type GameData,
+  type RecipeBook,
 } from "../src/recipe-book/index.js";
 import type { ItemDetail, ServiceTier } from "@walkscape-community/data-api-client";
 import foodItems from "../../../fixtures/api/foods.json";
@@ -533,6 +535,84 @@ describe("findRecipesByOutput / findRecipesByMaterial", () => {
     expect(ids(findRecipesByOutput(recipes, "gold_bar"))).toEqual(["smelt_a_gold_bar"]);
     expect(ids(findRecipesByMaterial(recipes, "salt_crystal"))).toEqual(["assemble_dynamite"]);
     expect(findRecipesByMaterial(recipes, "unknown")).toEqual([]);
+  });
+});
+
+describe("blueprints", () => {
+  const unlocked = (data: string, opposite = false) => ({
+    type: "unlocked",
+    name: "",
+    opposite,
+    requirement: { data },
+  });
+
+  function withBlueprints(...requirements: ReturnType<typeof unlocked>[]): RecipeBook {
+    const data = structuredClone(sample) as unknown as GameData;
+
+    for (const [id, name] of [
+      ["bagel_blueprint", "Bagel blueprint"],
+      ["oven_plans", "Oven plans"],
+    ]) {
+      data.items.push({
+        ...data.items[0]!,
+        id,
+        name,
+        icon: "assets/icons/items/consumables/blueprint_consumable.png",
+        type: "blueprint",
+      } as GameData["items"][number]);
+    }
+
+    data.recipes.find((recipe) => recipe.id === "bake_a_bagel")!.visibilityRequirements =
+      requirements as unknown as GameData["recipes"][number]["visibilityRequirements"];
+    data.rewards[0]!.rewardItems[0]!.id = "bagel_blueprint";
+
+    return buildRecipeBook(data);
+  }
+
+  const bagelBlueprints = (unlockedBook: RecipeBook) =>
+    ids(unlockedBook.recipes.find((recipe) => recipe.id === "bake_a_bagel")!.blueprints);
+
+  it("names the blueprint that unlocks a recipe", () => {
+    const bagel = withBlueprints(unlocked("bagel_blueprint")).recipes.find((recipe) => recipe.id === "bake_a_bagel");
+
+    expect(bagel?.blueprints).toMatchObject([{ id: "bagel_blueprint", name: "Bagel blueprint" }]);
+  });
+
+  it("names every blueprint a recipe needs", () => {
+    expect(bagelBlueprints(withBlueprints(unlocked("bagel_blueprint"), unlocked("oven_plans")))).toEqual([
+      "bagel_blueprint",
+      "oven_plans",
+    ]);
+  });
+
+  it("has no blueprints for a recipe that's always unlocked", () => {
+    expect(byId("smelt_a_gold_bar")?.blueprints).toEqual([]);
+  });
+
+  it("skips a recipe shown only until something is unlocked", () => {
+    expect(bagelBlueprints(withBlueprints(unlocked("bagel_blueprint", true)))).toEqual([]);
+  });
+
+  it("skips an unlock that names an item the game doesn't have", () => {
+    const unlockedBook = withBlueprints(unlocked("lost_blueprint"));
+
+    expect(bagelBlueprints(unlockedBook)).toEqual([]);
+    expect(findItem(unlockedBook, "lost_blueprint")).toBeUndefined();
+  });
+
+  it("finds the recipes a blueprint unlocks", () => {
+    const unlockedBook = withBlueprints(unlocked("bagel_blueprint"));
+
+    expect(ids(findRecipesByBlueprint(unlockedBook.recipes, "bagel_blueprint"))).toEqual(["bake_a_bagel"]);
+    expect(findRecipesByBlueprint(unlockedBook.recipes, "gold_bar")).toEqual([]);
+  });
+
+  it("gives a blueprint an item page with where to get it", () => {
+    const unlockedBook = withBlueprints(unlocked("bagel_blueprint"));
+
+    expect(findItem(unlockedBook, "bagel_blueprint")).toMatchObject({ name: "Bagel blueprint", effects: null });
+    expect(unlockedBook.sources.bagel_blueprint?.map((source) => source.kind)).toEqual(["reward"]);
+    expect(recipeBookIcons(unlockedBook)).toContain("assets/icons/items/consumables/blueprint_consumable.png");
   });
 });
 

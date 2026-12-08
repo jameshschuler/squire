@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.5
+
+Types regenerated from the API's latest spec.
+
+- Items can now be blueprints: `type: "blueprint"` on item details and on the items search filter, and a new `blueprint` keyword. A blueprint unlocks a recipe.
+- A new activity, `thicket_clearing`, in the location search's `activityList` filter.
+- Effects that swap items can name a `keyword`.
+- The spec adds an `unlocked` requirement type but files it under total steps, so it's typed with a `steps` payload. The API actually sends `{ data: "<item id>" }` (the blueprint), and only in a recipe's `visibilityRequirements`, which the spec doesn't allow it in yet.
+
 ## 0.0.4
 
 Types regenerated from the API's latest spec.

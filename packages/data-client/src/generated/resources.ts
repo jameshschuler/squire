@@ -125,7 +125,8 @@ export const SEARCH_VALUES = {
       "collectible",
       "currency",
       "egg",
-      "lore"
+      "lore",
+      "blueprint"
     ],
     "consumableType": [
       "food",
@@ -305,7 +306,8 @@ export const SEARCH_VALUES = {
       "medium",
       "hunting_trap",
       "hunting_net",
-      "wrentmark"
+      "wrentmark",
+      "blueprint"
     ]
   },
   "keywords": {
@@ -377,6 +379,7 @@ export const SEARCH_VALUES = {
       "surface_swimming",
       "crab_tracking",
       "venture_into_the_woods",
+      "thicket_clearing",
       "house_jumping",
       "guard_duty",
       "gdte_skydisc_course",

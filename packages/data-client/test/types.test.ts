@@ -69,6 +69,7 @@ describe("types", () => {
       | "currency"
       | "egg"
       | "lore"
+      | "blueprint"
       | undefined
     >();
     expectTypeOf<SearchFilters<"items">["canBeSold"]>().toEqualTypeOf<boolean | undefined>();

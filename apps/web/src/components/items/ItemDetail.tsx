@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
+  findRecipesByBlueprint,
   findRecipesByOutput,
   findRecipesByMaterial,
   type ItemWithEffects,
@@ -27,6 +28,7 @@ interface ItemDetailProps {
 export function ItemDetail({ item, book }: ItemDetailProps) {
   const madeBy = useMemo(() => findRecipesByOutput(book.recipes, item.id), [book, item.id]);
   const usedIn = useMemo(() => findRecipesByMaterial(book.recipes, item.id), [book, item.id]);
+  const unlocks = useMemo(() => findRecipesByBlueprint(book.recipes, item.id), [book, item.id]);
   const sources = book.sources[item.id] ?? [];
   const rate = itemRate(item, sources);
   const isCrafted = madeBy.length > 0;
@@ -70,13 +72,20 @@ export function ItemDetail({ item, book }: ItemDetailProps) {
           <RecipeList recipes={madeBy} />
         </Section>
       )}
-      <Section title="Used in">
-        {usedIn.length > 0 ? (
-          <RecipeList recipes={usedIn} />
-        ) : (
-          <p className="text-muted-foreground">No recipe uses this.</p>
-        )}
-      </Section>
+      {unlocks.length > 0 && (
+        <Section title="Unlocks">
+          <RecipeList recipes={unlocks} />
+        </Section>
+      )}
+      {(unlocks.length === 0 || usedIn.length > 0) && (
+        <Section title="Used in">
+          {usedIn.length > 0 ? (
+            <RecipeList recipes={usedIn} />
+          ) : (
+            <p className="text-muted-foreground">No recipe uses this.</p>
+          )}
+        </Section>
+      )}
       {(!isCrafted || sources.length > 0) && (
         <Section title="Where to get it">
           <ItemSources sources={sources} />
