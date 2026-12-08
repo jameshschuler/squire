@@ -20,7 +20,7 @@
 - **Not verbose.** Say it once, in as little code as reads clearly. Avoid redundant variables, wrapper functions that only forward arguments, defensive checks for states that can't occur, and restating types the compiler infers. Clarity beats cleverness — don't golf.
 - **Pragmatic, not enterprise.** Don't add defensive null-checks or enterprise-grade error boundaries unless explicitly asked. Write pragmatic, clean, readable code.
 - **Maintainable by default.** Keep functions short with a single responsibility, avoid deep nesting (return early), keep side effects at the edges, and keep modules loosely coupled so a change touches one place.
-- **Never edit generated files** (the sqlc `.go` files in `v2/api/internal/db/`, `v2/web/src/routeTree.gen.ts`), by hand or by running formatters over them. Change the source (SQL queries, route files) and rerun the generator.
+- **Never edit generated files** (`apps/web/src/routeTree.gen.ts`, `packages/data-client/src/generated/`), by hand or by running formatters over them. Change the source (route files, the API spec) and rerun the generator.
 - **Follow existing patterns.** Match the conventions, libraries and structure already in the codebase rather than introducing new ones; add a dependency only when it clearly beats a few lines of code.
 
 ## Strategic Design
@@ -131,7 +131,9 @@ There is no PR template. Use a short `## Summary` (what changed and why) and a `
 
 ### CI
 
-- `.github/workflows/v2-ci.yml` runs on every PR and on pushes to `main`, with jobs for the API (format, vet, test, sqlc generated code, build), migrations (up, down to zero, back up) and web (format, lint, typecheck, build, audit). The `v2 CI passed` job only succeeds when every other job does. Add any new job to both its `needs` list and its result check.
+- `.github/workflows/ci.yml` runs on every PR and on pushes to `main`, with jobs for format, lint, typecheck, test and build (the build job also packs the data client and checks the package installs). The `CI passed` job only succeeds when every other job does, and it's the check the `main` ruleset requires. Add any new job to both its `needs` list and its result check.
+- `.github/workflows/api-contract.yml` runs weekly and checks the data client's generated types still match the API spec.
+- `.github/workflows/release-data-client.yml` publishes the data client to npm when a `data-client-v*` tag is pushed.
 - `.github/workflows/dependabot-auto-merge.yml` auto-merges Dependabot updates.
 - Reusable workflows called with `permissions: {}` need the calling workflow to grant permissions at the **job level**, not the workflow level, or they fail. Pin shared workflows and actions to a version tag, not `@main`.
 
