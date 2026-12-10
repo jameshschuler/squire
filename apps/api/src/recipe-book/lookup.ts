@@ -37,9 +37,10 @@ export function activityItems(activities: ActivityView[]): ItemSummary[] {
 }
 
 function recipeItems(recipes: RecipeView[]): ItemSummary[] {
-  return recipes
-    .flatMap((recipe) => [...recipe.outputs, ...recipe.materials.flat()])
-    .map(({ amount: _amount, ...item }) => item);
+  return recipes.flatMap((recipe) => [
+    ...[...recipe.outputs, ...recipe.materials.flat()].map(({ amount: _amount, ...item }) => item),
+    ...recipe.blueprints,
+  ]);
 }
 
 export function findRecipesByOutput(recipes: RecipeView[], itemId: string): RecipeView[] {
@@ -48,6 +49,10 @@ export function findRecipesByOutput(recipes: RecipeView[], itemId: string): Reci
 
 export function findRecipesByMaterial(recipes: RecipeView[], itemId: string): RecipeView[] {
   return recipes.filter((recipe) => recipe.materials.some((slot) => slot.some((material) => material.id === itemId)));
+}
+
+export function findRecipesByBlueprint(recipes: RecipeView[], itemId: string): RecipeView[] {
+  return recipes.filter((recipe) => recipe.blueprints.some((blueprint) => blueprint.id === itemId));
 }
 
 export function recipeBookIcons(book: RecipeBook): string[] {

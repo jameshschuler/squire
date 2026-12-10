@@ -20,6 +20,31 @@ const renderRecipe = (recipe: RecipeView) =>
   );
 
 describe("RecipeDetail", () => {
+  it("links to each blueprint that unlocks the recipe", async () => {
+    const blueprint = (id: string, name: string) => ({
+      id,
+      name,
+      icon: "",
+      quality: "common" as const,
+      isCollectible: false,
+      keywords: [],
+    });
+
+    await renderRecipe({
+      ...goldBar,
+      blueprints: [blueprint("gold_bar_blueprint", "Gold bar blueprint"), blueprint("forge_plans", "Forge plans")],
+    });
+    expect(screen.getByRole("link", { name: "Gold bar blueprint" }).getAttribute("href")).toBe(
+      "/items/gold_bar_blueprint",
+    );
+    expect(screen.getByRole("link", { name: "Forge plans" }).getAttribute("href")).toBe("/items/forge_plans");
+  });
+
+  it("has no blueprint section for a recipe that's always unlocked", async () => {
+    await renderRecipe(goldBar);
+    expect(screen.queryByRole("heading", { name: "Unlocked by" })).toBeNull();
+  });
+
   it("shows the steps and max efficiency", async () => {
     await renderRecipe(goldBar);
     expect(screen.getByText(/base steps/)).toBeDefined();

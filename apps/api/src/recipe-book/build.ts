@@ -19,7 +19,7 @@ import type {
 import { activityViews } from "./activities.js";
 import { itemEffects } from "./effects.js";
 import { petPages } from "./pets.js";
-import { getServiceKeywords, isServiceRequirement, itemsIn, meetsServiceTier } from "./game-rules.js";
+import { getServiceKeywords, isServiceRequirement, itemsIn, meetsServiceTier, unlockedBy } from "./game-rules.js";
 import { activityItems, lowestSkillLevels, skillLevels, sourceKey, xpRewards } from "./lookup.js";
 import { byLevel, minLevel } from "./order.js";
 import {
@@ -65,6 +65,7 @@ export function buildRecipeBook(data: GameData): RecipeBook {
 
   const recipes = data.recipes.map((recipe): RecipeView => {
     const service = recipe.requirements.find(isServiceRequirement);
+    const blueprints = unlockedBy(recipe.visibilityRequirements ?? []).filter((id) => items.has(id));
 
     return {
       id: recipe.id,
@@ -72,6 +73,7 @@ export function buildRecipeBook(data: GameData): RecipeBook {
       icon: recipe.icon,
       skills: skillLevels(recipe.relatedSkills, recipe.requirements, skillName),
       service: service ? serviceView(service, data.services, locationsByService) : null,
+      blueprints: blueprints.map((id) => summary(id)),
       materials: recipe.materials.map((material) => material.options.map((option) => item(option.item, option.amount))),
       outputs: Object.entries(recipe.itemRewards).map(([id, amount]) => item(id, amount)),
       xp: xpRewards(recipe.xpRewards, skillName),
@@ -97,6 +99,7 @@ export function buildRecipeBook(data: GameData): RecipeBook {
   const activities = activityViews(data.activities, { summary, skillName, locationsByActivity, tables });
   const sourcedIds = new Set([
     ...recipes.flatMap((recipe) => recipe.materials.flat().map((material) => material.id)),
+    ...recipes.flatMap((recipe) => recipe.blueprints.map((blueprint) => blueprint.id)),
     ...listed,
     ...gear.map((gearItem) => gearItem.id),
     ...activityItems(activities).map((entry) => entry.id),

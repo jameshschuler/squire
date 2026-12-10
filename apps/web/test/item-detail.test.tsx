@@ -20,6 +20,38 @@ function section(title: string) {
 }
 
 describe("ItemDetail", () => {
+  function bagelUnlockedBy(itemId: string) {
+    const data = structuredClone(sample) as unknown as GameData;
+
+    data.items.push({
+      ...data.items[0]!,
+      id: "bagel_blueprint",
+      name: "Bagel blueprint",
+      type: "blueprint",
+    } as GameData["items"][number]);
+    data.recipes.find((recipe) => recipe.id === "bake_a_bagel")!.visibilityRequirements = [
+      { type: "unlocked", name: "", opposite: false, requirement: { data: itemId } },
+    ] as unknown as GameData["recipes"][number]["visibilityRequirements"];
+
+    return buildRecipeBook(data);
+  }
+
+  it("lists the recipes a blueprint unlocks, with no empty used in section", async () => {
+    const withBlueprint = bagelUnlockedBy("bagel_blueprint");
+
+    await renderWithRouter(<ItemDetail item={findItem(withBlueprint, "bagel_blueprint")!} book={withBlueprint} />);
+    expect(section("Unlocks").getByText(/bagel/i)).toBeDefined();
+    expect(sectionTitles()).not.toContain("Used in");
+  });
+
+  it("keeps the recipes an item is used in when it also unlocks one", async () => {
+    const withBlueprint = bagelUnlockedBy("salt_crystal");
+
+    await renderWithRouter(<ItemDetail item={findItem(withBlueprint, "salt_crystal")!} book={withBlueprint} />);
+    expect(section("Unlocks").getByText(/bagel/i)).toBeDefined();
+    expect(section("Used in").getByText(/dynamite/i)).toBeDefined();
+  });
+
   it("links an egg to the pet it hatches into", async () => {
     const data = structuredClone(sample) as unknown as GameData;
 

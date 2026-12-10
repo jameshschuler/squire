@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import type { RecipeView } from "@squire/api/recipe-book";
 import { BackButton } from "@/components/layout/BackButton";
 import { Badge } from "@/components/ui/badge";
@@ -31,6 +32,22 @@ export function RecipeDetail({ recipe }: { recipe: RecipeView }) {
           <WorkBadges workRequired={recipe.workRequired} maxWorkEfficiency={recipe.maxWorkEfficiency} />
         </div>
       </header>
+
+      {recipe.blueprints.length > 0 && (
+        <Section title="Unlocked by">
+          {recipe.blueprints.map((blueprint) => (
+            <Link
+              key={blueprint.id}
+              to="/items/$itemId"
+              params={{ itemId: blueprint.id }}
+              className="flex items-center gap-3 py-2"
+            >
+              <GameIcon path={blueprint.icon} />
+              <span className="font-medium">{blueprint.name}</span>
+            </Link>
+          ))}
+        </Section>
+      )}
 
       <Section title="Materials">
         {recipe.materials.map((options, index) => (

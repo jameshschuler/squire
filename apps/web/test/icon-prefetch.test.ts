@@ -20,6 +20,7 @@ const book: RecipeBook = {
       icon: "recipe.png",
       skills: [],
       service: null,
+      blueprints: [],
       materials: [
         [
           {

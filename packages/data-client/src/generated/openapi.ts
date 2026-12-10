@@ -1460,7 +1460,7 @@ export interface paths {
                     /** @description Filter by quality */
                     quality?: "common" | "legendary" | "epic" | "rare" | "uncommon" | "ethereal";
                     /** @description Filter by type */
-                    type?: "material" | "container" | "crafted" | "loot" | "consumable" | "collectible" | "currency" | "egg" | "lore";
+                    type?: "material" | "container" | "crafted" | "loot" | "consumable" | "collectible" | "currency" | "egg" | "lore" | "blueprint";
                     /** @description Filter by consumableType */
                     consumableType?: "food" | "immediate";
                     /** @description Filter by gearType */
@@ -1476,7 +1476,7 @@ export interface paths {
                     /** @description Filter by canBeDropped */
                     canBeDropped?: "true" | "false";
                     /** @description Filter by keywords */
-                    keywords?: "log" | "fish" | "crustacean" | "chest" | "skilling_chest" | "tool" | "woodcutting_tool" | "hatchet" | "woodcutting" | "fishing_tool" | "fishing_rod" | "fishing" | "fishing_net" | "plant" | "ingredient" | "fibrous_plant" | "misc." | "mining_tool" | "pickaxe" | "mining" | "achievement_reward" | "global" | "artisan" | "skill_book" | "crafting" | "cooking_tool" | "cooking_knife" | "cooking" | "ore" | "bar" | "plank" | "food" | "cooked_fish" | "smithing" | "travelling" | "carpentry" | "processed" | "beverage" | "alcohol" | "upgradeable" | "carpentry_tool" | "saw" | "crafting_tool" | "screwdriver" | "magnifying_lens" | "trinketry" | "light_source" | "foraging" | "fishing_lure" | "trash" | "gem" | "rough_gem" | "light" | "skydisc" | "skis" | "agility" | "snowy" | "cutting_board" | "cooking_pot" | "spices" | "smithing_tool" | "smithing_hammer" | "fishing_bait" | "basket" | "water" | "chisel" | "ruler" | "wrench" | "ring" | "amulet" | "proper_gear" | "faction_reward" | "foraging_tool" | "trinket" | "gold_pan" | "magnetic" | "log_splitter" | "local_map" | "regional" | "jarvonia" | "gdte" | "trellin" | "climbing_gear" | "cooking_pan" | "life_vest" | "hunting" | "sickle" | "bug_catching_net" | "knife" | "nugget" | "socks" | "treasure_hunter_set" | "mushroom" | "fishing_cage" | "heavy" | "curiosity" | "weapon" | "shield" | "offcut" | "currency" | "ultra_light" | "adventuring_tool_set" | "diving_gear" | "aquatic" | "advanced_diving_gear" | "gathering" | "expert_diving_gear" | "syrenthia" | "fishing_spear" | "sandwich" | "memosphere" | "regional_chest" | "bellows" | "cut_gem" | "sander" | "pliers" | "erdwise" | "halfling_rebels" | "swamp" | "fishing_rod_rest" | "pet_egg" | "egg" | "hunting_product" | "spectral" | "hunting_bow" | "arrows" | "scissors" | "tailoring" | "pins" | "cutting_mat" | "toolbox" | "fabric" | "hide" | "leather" | "needle" | "utility" | "medium" | "hunting_trap" | "hunting_net" | "wrentmark";
+                    keywords?: "log" | "fish" | "crustacean" | "chest" | "skilling_chest" | "tool" | "woodcutting_tool" | "hatchet" | "woodcutting" | "fishing_tool" | "fishing_rod" | "fishing" | "fishing_net" | "plant" | "ingredient" | "fibrous_plant" | "misc." | "mining_tool" | "pickaxe" | "mining" | "achievement_reward" | "global" | "artisan" | "skill_book" | "crafting" | "cooking_tool" | "cooking_knife" | "cooking" | "ore" | "bar" | "plank" | "food" | "cooked_fish" | "smithing" | "travelling" | "carpentry" | "processed" | "beverage" | "alcohol" | "upgradeable" | "carpentry_tool" | "saw" | "crafting_tool" | "screwdriver" | "magnifying_lens" | "trinketry" | "light_source" | "foraging" | "fishing_lure" | "trash" | "gem" | "rough_gem" | "light" | "skydisc" | "skis" | "agility" | "snowy" | "cutting_board" | "cooking_pot" | "spices" | "smithing_tool" | "smithing_hammer" | "fishing_bait" | "basket" | "water" | "chisel" | "ruler" | "wrench" | "ring" | "amulet" | "proper_gear" | "faction_reward" | "foraging_tool" | "trinket" | "gold_pan" | "magnetic" | "log_splitter" | "local_map" | "regional" | "jarvonia" | "gdte" | "trellin" | "climbing_gear" | "cooking_pan" | "life_vest" | "hunting" | "sickle" | "bug_catching_net" | "knife" | "nugget" | "socks" | "treasure_hunter_set" | "mushroom" | "fishing_cage" | "heavy" | "curiosity" | "weapon" | "shield" | "offcut" | "currency" | "ultra_light" | "adventuring_tool_set" | "diving_gear" | "aquatic" | "advanced_diving_gear" | "gathering" | "expert_diving_gear" | "syrenthia" | "fishing_spear" | "sandwich" | "memosphere" | "regional_chest" | "bellows" | "cut_gem" | "sander" | "pliers" | "erdwise" | "halfling_rebels" | "swamp" | "fishing_rod_rest" | "pet_egg" | "egg" | "hunting_product" | "spectral" | "hunting_bow" | "arrows" | "scissors" | "tailoring" | "pins" | "cutting_mat" | "toolbox" | "fabric" | "hide" | "leather" | "needle" | "utility" | "medium" | "hunting_trap" | "hunting_net" | "wrentmark" | "blueprint";
                 };
                 header?: never;
                 path?: never;
@@ -2076,7 +2076,7 @@ export interface paths {
                     /** @description Filter by faction */
                     faction?: "jarvonia" | "grand_duchy_of_trellin_erdwise" | "syrenthia" | "empire_of_wallisia" | "wrentmark";
                     /** @description Filter by activityList */
-                    activityList?: "cut_pine_trees" | "cut_birch_trees" | "forest_foraging" | "lake_fishing" | "soup_kitchen_volunteering" | "cleaning_the_holy_fountain" | "bird_feeding" | "litter_looting" | "flame_stoking" | "vegetable_chopping" | "ice_sculpting" | "apprentice_for_loif" | "jarvonia_skydisc_course" | "wood_carving" | "tinkering" | "sea_fishing_rod" | "horseshoe_making" | "brig_repair" | "small_sail_repair" | "firewood_making" | "hut_jumping" | "branch_trimming" | "mine_coal" | "mine_tarsilium_ore" | "cliff_foraging" | "stone_quarrying" | "wolf_hunting" | "cut_spruce_trees" | "cut_oak_trees" | "bear_hunting" | "squirrel_hunting" | "plains_foraging" | "classic_skiing" | "rabbit_tracking" | "gold_panning" | "mine_copper_ore" | "mine_tin_ore" | "mine_iron_ore" | "mountain_climbing" | "skate_skiing" | "cut_teak_trees" | "seashell_searching" | "surface_swimming" | "crab_tracking" | "venture_into_the_woods" | "house_jumping" | "guard_duty" | "gdte_skydisc_course" | "wine_grape_stomping" | "trellin_dumpster_diving" | "venture_into_the_bog" | "erdwise_dumpster_diving" | "hull_repair" | "antique_market_assessor" | "venture_into_the_hideout" | "large_sail_repair" | "magnet_fishing" | "kayaking" | "lizard_hunting" | "cut_maple_trees" | "cut_mangrove_trees" | "deer_hunting" | "bodysurfing" | "cut_willow_trees" | "butterfly_catching" | "sea_fishing_net" | "sandcastle_building" | "glacier_foraging" | "treasure_hunt" | "search_team" | "rescue_team" | "ridge_scrambling" | "mine_farganite_ore" | "spelunking" | "spring_cave_foraging" | "sea_fishing_cage" | "spring_bat_tracking" | "wreck_diving" | "sea_fishing_spear" | "emergency_swim_escape" | "merfolk_dancing" | "kelp_foraging" | "coral_cutting" | "drift_net_hunting" | "cave_diving" | "mine_volcanic_rock" | "mine_tarsilium_ore_underwater" | "explore_underwater_cave" | "fossil_mining" | "predator_fishing_spear" | "merfolk_farm_foraging" | "underwater_swimming" | "underwater_basket_weaving" | "sledding" | "emergency_darkness_escape_swamp" | "bog_fishing_net" | "summer_cave_foraging" | "swamp_foraging" | "run_for_your_life" | "alligator_hunting" | "emergency_swim_escape_swamp" | "bog_fishing_spear" | "explore_bog_bottom" | "underwater_aqueduct_construction" | "underwater_aqueduct_digging" | "cut_bamboo" | "bird_watching" | "halfmaw_tracking" | "surface_copper_mining" | "surface_tin_mining" | "surface_salt_mining" | "flooded_field_scavenging" | "flooded_river_fishing_rod" | "box_trapping" | "cut_yew_trees" | "unicorn_hunting" | "dragonfly_catching" | "isthmus_sea_fishing_net" | "shoreline_scramble" | "emergency_desert_escape" | "adobe_jumping" | "mine_silver_ore" | "mine_gold_ore" | "mine_crystal_coal" | "mine_adamant_ore" | "mine_violite_ore" | "cut_ectoplasm_trees" | "mine_ectoplasm_rocks" | "ectoplasm_fishing" | "graveyard_foraging" | "ghost_tag" | "repair_the_bank" | "ectoplasm_slime_hunting" | "twophointoh_hunt" | "cut_mahogany_trees" | "controlled_burning";
+                    activityList?: "cut_pine_trees" | "cut_birch_trees" | "forest_foraging" | "lake_fishing" | "soup_kitchen_volunteering" | "cleaning_the_holy_fountain" | "bird_feeding" | "litter_looting" | "flame_stoking" | "vegetable_chopping" | "ice_sculpting" | "apprentice_for_loif" | "jarvonia_skydisc_course" | "wood_carving" | "tinkering" | "sea_fishing_rod" | "horseshoe_making" | "brig_repair" | "small_sail_repair" | "firewood_making" | "hut_jumping" | "branch_trimming" | "mine_coal" | "mine_tarsilium_ore" | "cliff_foraging" | "stone_quarrying" | "wolf_hunting" | "cut_spruce_trees" | "cut_oak_trees" | "bear_hunting" | "squirrel_hunting" | "plains_foraging" | "classic_skiing" | "rabbit_tracking" | "gold_panning" | "mine_copper_ore" | "mine_tin_ore" | "mine_iron_ore" | "mountain_climbing" | "skate_skiing" | "cut_teak_trees" | "seashell_searching" | "surface_swimming" | "crab_tracking" | "venture_into_the_woods" | "thicket_clearing" | "house_jumping" | "guard_duty" | "gdte_skydisc_course" | "wine_grape_stomping" | "trellin_dumpster_diving" | "venture_into_the_bog" | "erdwise_dumpster_diving" | "hull_repair" | "antique_market_assessor" | "venture_into_the_hideout" | "large_sail_repair" | "magnet_fishing" | "kayaking" | "lizard_hunting" | "cut_maple_trees" | "cut_mangrove_trees" | "deer_hunting" | "bodysurfing" | "cut_willow_trees" | "butterfly_catching" | "sea_fishing_net" | "sandcastle_building" | "glacier_foraging" | "treasure_hunt" | "search_team" | "rescue_team" | "ridge_scrambling" | "mine_farganite_ore" | "spelunking" | "spring_cave_foraging" | "sea_fishing_cage" | "spring_bat_tracking" | "wreck_diving" | "sea_fishing_spear" | "emergency_swim_escape" | "merfolk_dancing" | "kelp_foraging" | "coral_cutting" | "drift_net_hunting" | "cave_diving" | "mine_volcanic_rock" | "mine_tarsilium_ore_underwater" | "explore_underwater_cave" | "fossil_mining" | "predator_fishing_spear" | "merfolk_farm_foraging" | "underwater_swimming" | "underwater_basket_weaving" | "sledding" | "emergency_darkness_escape_swamp" | "bog_fishing_net" | "summer_cave_foraging" | "swamp_foraging" | "run_for_your_life" | "alligator_hunting" | "emergency_swim_escape_swamp" | "bog_fishing_spear" | "explore_bog_bottom" | "underwater_aqueduct_construction" | "underwater_aqueduct_digging" | "cut_bamboo" | "bird_watching" | "halfmaw_tracking" | "surface_copper_mining" | "surface_tin_mining" | "surface_salt_mining" | "flooded_field_scavenging" | "flooded_river_fishing_rod" | "box_trapping" | "cut_yew_trees" | "unicorn_hunting" | "dragonfly_catching" | "isthmus_sea_fishing_net" | "shoreline_scramble" | "emergency_desert_escape" | "adobe_jumping" | "mine_silver_ore" | "mine_gold_ore" | "mine_crystal_coal" | "mine_adamant_ore" | "mine_violite_ore" | "cut_ectoplasm_trees" | "mine_ectoplasm_rocks" | "ectoplasm_fishing" | "graveyard_foraging" | "ghost_tag" | "repair_the_bank" | "ectoplasm_slime_hunting" | "twophointoh_hunt" | "cut_mahogany_trees" | "controlled_burning";
                     /** @description Filter by serviceList */
                     serviceList?: "alight_kitchen" | "wardrobe" | "basic_loom" | "basic_forge" | "basic_kitchen" | "basic_sawmill" | "basic_workshop" | "sawmill_of_barbantok" | "basic_trinketry_bench" | "eberhart_mansion_kitchen" | "mysterious_merchant" | "erdwiss_trinketry_factory" | "frozen_forge" | "ruined_trinketry_bench" | "tidal_workshop" | "underwater_kitchen" | "underwater_forge" | "underwater_sawmill" | "underwater_loom" | "saw_in_half_mill" | "heatstroke_metalworks" | "granular_faceting_facility" | "marked_textiles" | "cursed_sawmill" | "cursed_forge" | "cursed_kitchen" | "cursed_workshop" | "cursed_loom";
                     /** @description Filter by buildingList */
@@ -5546,7 +5546,7 @@ export interface components {
             /** @description List of loot table ids */
             tables: string[];
         };
-        Requirement: components["schemas"]["MainSkillRequirement"] | components["schemas"]["MainSkillTypeRequirement"] | components["schemas"]["LocationHasKeywordsRequirement"] | components["schemas"]["AchievementPointRequirement"] | components["schemas"]["DistinctKeywordItemsEquippedRequirement"] | components["schemas"]["DistinctKeywordItemInInventoryRequirement"] | components["schemas"]["HistoryDataRequirement"] | components["schemas"]["RealmRequirement"] | components["schemas"]["TravelingRequirement"] | components["schemas"]["ServiceRequirement"] | components["schemas"]["GameDataRequirement"] | components["schemas"]["CharacterLevelRequirement"] | components["schemas"]["SkillLevelRequirement"] | components["schemas"]["SkillTypeLevelRequirement"] | components["schemas"]["ActivityTypeRequirement"] | components["schemas"]["TotalSkillLevelRequirement"] | components["schemas"]["TotalSkillLevelUpsRequirement"] | components["schemas"]["InputKeywordWithLevelRequirement"] | components["schemas"]["ItemAnywhereRequirement"] | components["schemas"]["ItemAnywhereWithYouRequirement"] | components["schemas"]["KeywordEquippedRequirement"] | components["schemas"]["KeywordWithLevelEquippedRequirement"] | components["schemas"]["ItemEquippedRequirement"] | components["schemas"]["AbilityAvailableRequirement"] | components["schemas"]["HaveCoinsRequirement"] | components["schemas"]["CollectiblesOwnedRequirement"] | components["schemas"]["ExploreRealmRequirement"] | components["schemas"]["TotalWealthRequirement"] | components["schemas"]["ClosedBetaTesterRequirement"] | components["schemas"]["HighestSupporterTierRequirement"] | components["schemas"]["IronfootRequirement"] | components["schemas"]["ItemsGainedRequirement"] | components["schemas"]["SupporterLifetimeMonthsRequirement"] | components["schemas"]["SupporterLifetimeValueRequirement"] | components["schemas"]["SupporterTierRequirement"] | components["schemas"]["TotalStepsRequirement"];
+        Requirement: components["schemas"]["MainSkillRequirement"] | components["schemas"]["MainSkillTypeRequirement"] | components["schemas"]["LocationHasKeywordsRequirement"] | components["schemas"]["AchievementPointRequirement"] | components["schemas"]["DistinctKeywordItemsEquippedRequirement"] | components["schemas"]["DistinctKeywordItemInInventoryRequirement"] | components["schemas"]["HistoryDataRequirement"] | components["schemas"]["RealmRequirement"] | components["schemas"]["TravelingRequirement"] | components["schemas"]["ServiceRequirement"] | components["schemas"]["GameDataRequirement"] | components["schemas"]["CharacterLevelRequirement"] | components["schemas"]["SkillLevelRequirement"] | components["schemas"]["SkillTypeLevelRequirement"] | components["schemas"]["ActivityTypeRequirement"] | components["schemas"]["TotalSkillLevelRequirement"] | components["schemas"]["TotalSkillLevelUpsRequirement"] | components["schemas"]["InputKeywordWithLevelRequirement"] | components["schemas"]["ItemAnywhereRequirement"] | components["schemas"]["ItemAnywhereWithYouRequirement"] | components["schemas"]["KeywordEquippedRequirement"] | components["schemas"]["KeywordWithLevelEquippedRequirement"] | components["schemas"]["ItemEquippedRequirement"] | components["schemas"]["AbilityAvailableRequirement"] | components["schemas"]["HaveCoinsRequirement"] | components["schemas"]["CollectiblesOwnedRequirement"] | components["schemas"]["ExploreRealmRequirement"] | components["schemas"]["TotalWealthRequirement"] | components["schemas"]["ClosedBetaTesterRequirement"] | components["schemas"]["HighestSupporterTierRequirement"] | components["schemas"]["IronfootRequirement"] | components["schemas"]["ItemsGainedRequirement"] | components["schemas"]["SupporterLifetimeMonthsRequirement"] | components["schemas"]["SupporterLifetimeValueRequirement"] | components["schemas"]["SupporterTierRequirement"] | components["schemas"]["TotalStepsRequirement"] | components["schemas"]["TotalStepsRequirement"];
         MainSkillRequirement: {
             name?: string | null;
             opposite: boolean;
@@ -5986,7 +5986,7 @@ export interface components {
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            type: "totalSteps";
+            type: "totalSteps" | "unlocked";
             requirement: {
                 steps: number;
             };
@@ -6002,6 +6002,7 @@ export interface components {
             value: number;
             isNegative: boolean;
             isMultiplicative: boolean;
+            keyword?: string;
         } | {
             /** @enum {string} */
             stat: "item_swap";
@@ -6012,6 +6013,7 @@ export interface components {
             value: number;
             isNegative: boolean;
             isMultiplicative: boolean;
+            keyword?: string;
             swapFromKeywords: string[];
             swapToSkill: string;
             swapToXpEffortModifier: number;
@@ -6445,7 +6447,52 @@ export interface components {
             /** @description URL to the item's icon image */
             icon: string;
         };
-        ItemDetail: components["schemas"]["CollectibleItem"] | components["schemas"]["ConsumableItem"] | components["schemas"]["ContainerItem"] | components["schemas"]["CraftedItem"] | components["schemas"]["CurrencyItem"] | components["schemas"]["EggItem"] | components["schemas"]["LootItem"] | components["schemas"]["MaterialItem"] | components["schemas"]["LoreItem"];
+        ItemDetail: components["schemas"]["CollectibleItem"] | components["schemas"]["ConsumableItem"] | components["schemas"]["ContainerItem"] | components["schemas"]["CraftedItem"] | components["schemas"]["CurrencyItem"] | components["schemas"]["EggItem"] | components["schemas"]["LootItem"] | components["schemas"]["MaterialItem"] | components["schemas"]["LoreItem"] | {
+            /** @description Unique identifier for the item */
+            id: string;
+            /** @description Name of the item */
+            name: string;
+            /** @description URL to the item's icon image */
+            icon: string;
+            /** @description Description of the item */
+            desc: string;
+            /** @enum {string} */
+            type: "blueprint";
+            quality: components["schemas"]["ItemQuality"];
+            /** @description Keyword ids associated with the item */
+            keywords?: string[] | null;
+            /** @description Requirements to use or equip the item */
+            requirements?: components["schemas"]["Requirement"][] | null;
+            /** @description Effort value used in xp conversion calculations */
+            effort?: number;
+            /** @description Attributes granted by the item */
+            itemAttrs?: components["schemas"]["Attribute"][] | null;
+            itemQualityAttrs?: components["schemas"]["ItemQualityAttributes"];
+            /** @description Buffs granted by the item */
+            buffs?: components["schemas"]["Buff"][] | null;
+            /** @description Loot tables rolled by the item */
+            tables?: components["schemas"]["LootTable"][] | null;
+            /** @description Whether the item can roll as a fine variant */
+            canBeFine: boolean;
+            /** @description Whether the item can be sold to vendors */
+            canBeSold: boolean;
+            /** @description Whether the item can be stored in the bank */
+            canBeBanked: boolean;
+            /** @description Whether the item can be traded with other players */
+            canBeTraded: boolean;
+            /** @description Whether the item can be dropped */
+            canBeDropped: boolean;
+            /** @description Behavior of the consumable item. Null or undefined on non-consumable items */
+            consumableType?: unknown;
+            /** @description Slot the gear item is equipped in. Null or undefined on non-gear items */
+            gearType?: unknown;
+            itemValue: {
+                /** @enum {string} */
+                currency: "none";
+                /** @description Value is null when the item cannot be sold */
+                value: unknown;
+            };
+        };
         CollectibleItem: {
             /** @description Unique identifier for the item */
             id: string;
@@ -6455,10 +6502,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "collectible";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6541,10 +6585,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "consumable";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6604,10 +6645,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "container";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6653,10 +6691,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "crafted";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6713,10 +6748,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "currency";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6765,10 +6797,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "egg";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6826,10 +6855,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "loot";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6888,10 +6914,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "material";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -6950,10 +6973,7 @@ export interface components {
             icon: string;
             /** @description Description of the item */
             desc: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
+            /** @enum {string} */
             type: "lore";
             quality: components["schemas"]["ItemQuality"];
             /** @description Keyword ids associated with the item */
@@ -7298,6 +7318,7 @@ export interface components {
             relatedSkills: components["schemas"]["relatedSkills"];
             icon: components["schemas"]["icon"];
             requirements: components["schemas"]["requirements"];
+            visibilityRequirements?: components["schemas"]["requirements"] & unknown;
         };
         /** @description The unique identifier of the recipe */
         id: string;
@@ -7521,6 +7542,7 @@ export interface components {
             name: string;
             icon?: string;
             type: components["schemas"]["StatType"];
+            keyword?: string;
         };
         /**
          * @description Stat ID
@@ -7538,6 +7560,7 @@ export interface components {
             name: string;
             icon?: string;
             type: components["schemas"]["StatType"];
+            keyword?: string;
         };
         TerrainModifierListItem: {
             /** @example 2_light_sources */

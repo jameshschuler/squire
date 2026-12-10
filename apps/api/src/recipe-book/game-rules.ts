@@ -19,6 +19,24 @@ export function isServiceRequirement(requirement: { type: string }): requirement
   return requirement.type === "service";
 }
 
+// The spec doesn't type this one yet: it files "unlocked" under total steps, with a steps payload.
+interface UnlockedRequirement {
+  type: "unlocked";
+  opposite: boolean;
+  requirement: { data: string };
+}
+
+function isUnlockedRequirement(requirement: { type: string }): requirement is UnlockedRequirement {
+  return requirement.type === "unlocked";
+}
+
+export function unlockedBy(requirements: { type: string }[]): string[] {
+  return requirements
+    .filter(isUnlockedRequirement)
+    .filter((unlocked) => !unlocked.opposite)
+    .map((unlocked) => unlocked.requirement.data);
+}
+
 export function getServiceKeywords(requirement: ServiceRequirement): string[] {
   const { serviceKeyword, keywords } = requirement.requirement;
 
