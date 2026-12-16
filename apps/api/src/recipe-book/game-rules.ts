@@ -97,27 +97,46 @@ function rowWeightAt(row: LootRow, level: number | null): number {
   );
 }
 
+type RowMatch = (row: LootRow) => boolean;
+
+const isItem =
+  (itemId: string): RowMatch =>
+  (row) =>
+    row.rowItemID === itemId;
+
+const isCoins: RowMatch = (row) => row.isMoney;
+
 export function itemsPerRoll(table: LootTableDetail, itemId: string, level: number | null = null): number {
-  return rollShare(table, itemId, level, (row) => (row.rowMinimumAmount + row.rowMaximumAmount) / 2);
+  return rollShare(table, isItem(itemId), level, (row) => (row.rowMinimumAmount + row.rowMaximumAmount) / 2);
 }
 
-function rollChance(table: LootTableDetail, itemId: string, level: number | null): number {
-  return rollShare(table, itemId, level, () => 1);
+function rollChance(table: LootTableDetail, matches: RowMatch, level: number | null): number {
+  return rollShare(table, matches, level, () => 1);
 }
 
+// A roll lands in a rarity tier with the tier's weight, and in the main rows the rest of the time. A roll that
+// lands in a tier with no rows drops nothing.
 function rollShare(
   table: LootTableDetail,
-  itemId: string,
+  matches: RowMatch,
   level: number | null,
   amountOf: (row: LootRow) => number,
 ): number {
-  const rows = table.tableRows ?? [];
-  const totalWeight = rows.reduce((sum, row) => sum + rowWeightAt(row, level), 0);
-  const itemWeight = rows
-    .filter((row) => row.rowItemID === itemId)
-    .reduce((sum, row) => sum + rowWeightAt(row, level) * amountOf(row), 0);
+  const tiers = table.subTables ?? [];
+  const tierWeight = tiers.reduce((sum, tier) => sum + tier.weight, 0);
+  const share = tiers.reduce(
+    (sum, tier) => sum + tier.weight * rowsShare(tier.tableRows ?? [], matches, level, amountOf),
+    (1 - tierWeight) * rowsShare(table.tableRows ?? [], matches, level, amountOf),
+  );
 
-  return totalWeight > 0 ? ((1 - table.noDropChance) * itemWeight) / totalWeight : 0;
+  return (1 - table.noDropChance) * share;
+}
+
+function rowsShare(rows: LootRow[], matches: RowMatch, level: number | null, amountOf: (row: LootRow) => number) {
+  const totalWeight = rows.reduce((sum, row) => sum + rowWeightAt(row, level), 0);
+  const matchedWeight = rows.filter(matches).reduce((sum, row) => sum + rowWeightAt(row, level) * amountOf(row), 0);
+
+  return totalWeight > 0 ? matchedWeight / totalWeight : 0;
 }
 
 function eachRoll(refs: LootTable[], tables: Map<string, LootTableDetail>) {
@@ -145,8 +164,21 @@ export function dropChance(
   itemId: string,
   level: number | null = null,
 ): number {
+  return chanceOf(refs, tables, isItem(itemId), level);
+}
+
+export function coinChance(refs: LootTable[], tables: Map<string, LootTableDetail>): number {
+  return chanceOf(refs, tables, isCoins, null);
+}
+
+function chanceOf(
+  refs: LootTable[],
+  tables: Map<string, LootTableDetail>,
+  matches: RowMatch,
+  level: number | null,
+): number {
   const missesAll = eachRoll(refs, tables).reduce(
-    (chance, { table, rolls }) => chance * (1 - rollChance(table, itemId, level)) ** rolls,
+    (chance, { table, rolls }) => chance * (1 - rollChance(table, matches, level)) ** rolls,
     1,
   );
 

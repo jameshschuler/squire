@@ -17,10 +17,11 @@ import type {
   ShopDetail,
 } from "@walkscape-community/data-api-client";
 import { activityViews } from "./activities.js";
+import { chestViews } from "./chests.js";
 import { itemEffects } from "./effects.js";
 import { petPages } from "./pets.js";
 import { getServiceKeywords, isServiceRequirement, itemsIn, meetsServiceTier, unlockedBy } from "./game-rules.js";
-import { activityItems, lowestSkillLevels, skillLevels, sourceKey, xpRewards } from "./lookup.js";
+import { activityItems, chestItems, lowestSkillLevels, skillLevels, sourceKey, xpRewards } from "./lookup.js";
 import { byLevel, minLevel } from "./order.js";
 import {
   RECIPE_BOOK_SCHEMA,
@@ -97,12 +98,14 @@ export function buildRecipeBook(data: GameData): RecipeBook {
     (found) => found.effects !== null,
   );
   const activities = activityViews(data.activities, { summary, skillName, locationsByActivity, tables });
+  const chests = chestViews(data.items, tables, summary);
   const sourcedIds = new Set([
     ...recipes.flatMap((recipe) => recipe.materials.flat().map((material) => material.id)),
     ...recipes.flatMap((recipe) => recipe.blueprints.map((blueprint) => blueprint.id)),
     ...listed,
     ...gear.map((gearItem) => gearItem.id),
     ...activityItems(activities).map((entry) => entry.id),
+    ...chestItems(chests).map((entry) => entry.id),
   ]);
   const eggsByName = new Map(
     data.items
@@ -120,6 +123,7 @@ export function buildRecipeBook(data: GameData): RecipeBook {
     loot,
     gear,
     pets: petPages(data.pets, effectNames, eggsByName),
+    chests,
     sources: itemSources(data, activities, sourcedIds, { locationsByBuilding, tables }),
   };
 }

@@ -18,7 +18,7 @@ export {
 } from "@walkscape-community/gear-optimizer";
 
 // Bump whenever the RecipeBook shape changes, so cached copies on devices refresh.
-export const RECIPE_BOOK_SCHEMA = 40;
+export const RECIPE_BOOK_SCHEMA = 42;
 
 export interface ValueRange {
   min: number;
@@ -92,6 +92,28 @@ export interface RecipeView {
   xp: XpReward[];
   workRequired: number | null;
   maxWorkEfficiency: number | null;
+}
+
+export type ChestKind = "skilling" | "regional" | "other";
+
+export type ChestTier = "main" | "money" | "common" | "uncommon" | "rare" | "epic" | "legendary" | "ethereal";
+
+// `chance` is per chest opened: the chance of getting at least one.
+export interface ChestDrop extends ItemSummary {
+  chance: number;
+  amount: ValueRange;
+}
+
+export interface ChestTierDrops {
+  tier: ChestTier;
+  items: ChestDrop[];
+}
+
+export interface ChestView extends ItemSummary {
+  kind: ChestKind;
+  rolls: number;
+  coins: { chance: number; amount: ValueRange } | null;
+  tiers: ChestTierDrops[];
 }
 
 export interface ActivityNeed {
@@ -207,5 +229,6 @@ export interface RecipeBook {
   loot: ItemWithEffects[];
   gear: ItemWithEffects[];
   pets: PetPage[];
+  chests: ChestView[];
   sources: Record<string, ItemSource[]>;
 }

@@ -7,6 +7,7 @@ import {
   type ItemWithEffects,
   type RecipeBook,
 } from "@squire/api/recipe-book";
+import { ChestDrops } from "@/components/chests/ChestDrops";
 import { BackButton } from "@/components/layout/BackButton";
 import { RecipeList } from "@/components/recipes/RecipeList";
 import { Section } from "@/components/shared/Section";
@@ -33,6 +34,7 @@ export function ItemDetail({ item, book }: ItemDetailProps) {
   const rate = itemRate(item, sources);
   const isCrafted = madeBy.length > 0;
   const hatchesInto = petHatchingFrom(book.pets, item.id);
+  const chest = book.chests.find((entry) => entry.id === item.id);
 
   return (
     <article className="space-y-6 pt-2">
@@ -67,6 +69,7 @@ export function ItemDetail({ item, book }: ItemDetailProps) {
         </Section>
       )}
       {item.effects && <ItemEffectsSection key={item.id} effects={item.effects} />}
+      {chest && <ChestDrops chest={chest} />}
       {isCrafted && (
         <Section title="Made by">
           <RecipeList recipes={madeBy} />
@@ -77,13 +80,9 @@ export function ItemDetail({ item, book }: ItemDetailProps) {
           <RecipeList recipes={unlocks} />
         </Section>
       )}
-      {(unlocks.length === 0 || usedIn.length > 0) && (
+      {usedIn.length > 0 && (
         <Section title="Used in">
-          {usedIn.length > 0 ? (
-            <RecipeList recipes={usedIn} />
-          ) : (
-            <p className="text-muted-foreground">No recipe uses this.</p>
-          )}
+          <RecipeList recipes={usedIn} />
         </Section>
       )}
       {(!isCrafted || sources.length > 0) && (

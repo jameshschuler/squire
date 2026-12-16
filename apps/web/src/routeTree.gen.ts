@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ActivitiesRouteImport } from './routes/activities'
 import { Route as CharacterRouteImport } from './routes/character'
 import { Route as GearRouteImport } from './routes/gear'
+import { Route as ItemsChestsRouteImport } from './routes/_items/chests'
 import { Route as ItemsFoodRouteImport } from './routes/_items/food'
 import { Route as ItemsLootRouteImport } from './routes/_items/loot'
 import { Route as ItemsMaterialsRouteImport } from './routes/_items/materials'
@@ -51,6 +52,11 @@ const GearRoute = GearRouteImport.update({
   id: '/gear',
   path: '/gear',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ItemsChestsRoute = ItemsChestsRouteImport.update({
+  id: '/chests',
+  path: '/chests',
+  getParentRoute: () => ItemsRoute,
 } as any)
 const ItemsFoodRoute = ItemsFoodRouteImport.update({
   id: '/food',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/activities': typeof ActivitiesRoute
   '/character': typeof CharacterRoute
   '/gear': typeof GearRoute
+  '/chests': typeof ItemsChestsRoute
   '/food': typeof ItemsFoodRoute
   '/loot': typeof ItemsLootRoute
   '/materials': typeof ItemsMaterialsRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/activities': typeof ActivitiesRoute
   '/character': typeof CharacterRoute
   '/gear': typeof GearRoute
+  '/chests': typeof ItemsChestsRoute
   '/food': typeof ItemsFoodRoute
   '/loot': typeof ItemsLootRoute
   '/materials': typeof ItemsMaterialsRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/activities': typeof ActivitiesRoute
   '/character': typeof CharacterRoute
   '/gear': typeof GearRoute
+  '/_items/chests': typeof ItemsChestsRoute
   '/_items/food': typeof ItemsFoodRoute
   '/_items/loot': typeof ItemsLootRoute
   '/_items/materials': typeof ItemsMaterialsRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/activities'
     | '/character'
     | '/gear'
+    | '/chests'
     | '/food'
     | '/loot'
     | '/materials'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/activities'
     | '/character'
     | '/gear'
+    | '/chests'
     | '/food'
     | '/loot'
     | '/materials'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/activities'
     | '/character'
     | '/gear'
+    | '/_items/chests'
     | '/_items/food'
     | '/_items/loot'
     | '/_items/materials'
@@ -235,6 +247,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GearRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_items/chests': {
+      id: '/_items/chests'
+      path: '/chests'
+      fullPath: '/chests'
+      preLoaderRoute: typeof ItemsChestsRouteImport
+      parentRoute: typeof ItemsRoute
+    }
     '/_items/food': {
       id: '/_items/food'
       path: '/food'
@@ -288,12 +307,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface ItemsRouteChildren {
+  ItemsChestsRoute: typeof ItemsChestsRoute
   ItemsFoodRoute: typeof ItemsFoodRoute
   ItemsLootRoute: typeof ItemsLootRoute
   ItemsMaterialsRoute: typeof ItemsMaterialsRoute
 }
 
 const ItemsRouteChildren: ItemsRouteChildren = {
+  ItemsChestsRoute: ItemsChestsRoute,
   ItemsFoodRoute: ItemsFoodRoute,
   ItemsLootRoute: ItemsLootRoute,
   ItemsMaterialsRoute: ItemsMaterialsRoute,

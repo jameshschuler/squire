@@ -3,7 +3,7 @@ import { ITEM_PAGES } from "@/lib/layout";
 
 export function ItemPageSwitch() {
   return (
-    <nav aria-label="Item type" className="mt-3 grid grid-cols-3 rounded-lg bg-muted p-1 text-sm">
+    <nav aria-label="Item type" className="mt-3 grid grid-cols-4 rounded-lg bg-muted p-1 text-sm">
       {ITEM_PAGES.map(({ path, label }) => (
         <Link
           key={path}

@@ -1,6 +1,7 @@
 import { isSkillLevelRequirement } from "./game-rules.js";
 import type {
   ActivityView,
+  ChestView,
   ItemSource,
   ItemSummary,
   ItemWithEffects,
@@ -20,7 +21,9 @@ export function findItem(book: RecipeBook, itemId: string): ItemWithEffects | un
     return listed;
   }
 
-  const found = [...recipeItems(book.recipes), ...activityItems(book.activities)].find((item) => item.id === itemId);
+  const found = [...recipeItems(book.recipes), ...activityItems(book.activities), ...chestItems(book.chests)].find(
+    (item) => item.id === itemId,
+  );
 
   if (!found) {
     return undefined;
@@ -33,6 +36,13 @@ export function activityItems(activities: ActivityView[]): ItemSummary[] {
   return activities.flatMap((activity) => [
     ...activity.drops.flatMap((drop) => drop.items),
     ...[...activity.needs, ...activity.uses].flatMap((entry) => (entry.item ? [entry.item] : [])),
+  ]);
+}
+
+export function chestItems(chests: ChestView[]): ItemSummary[] {
+  return chests.flatMap(({ kind: _kind, rolls: _rolls, coins: _coins, tiers, ...chest }) => [
+    chest,
+    ...tiers.flatMap((tier) => tier.items.map(({ chance: _chance, amount: _amount, ...item }) => item)),
   ]);
 }
 
@@ -58,11 +68,21 @@ export function findRecipesByBlueprint(recipes: RecipeView[], itemId: string): R
 export function recipeBookIcons(book: RecipeBook): string[] {
   const recipeIcons = [...book.recipes, ...recipeItems(book.recipes)];
   const activityIcons = [...book.activities, ...activityItems(book.activities)];
+  const chestIcons = chestItems(book.chests);
   const sourceIcons = Object.values(book.sources).flat();
 
   return [
     ...new Set(
-      [...recipeIcons, ...activityIcons, ...book.foods, ...book.loot, ...book.gear, ...book.pets, ...sourceIcons]
+      [
+        ...recipeIcons,
+        ...activityIcons,
+        ...chestIcons,
+        ...book.foods,
+        ...book.loot,
+        ...book.gear,
+        ...book.pets,
+        ...sourceIcons,
+      ]
         .map((item) => item.icon)
         .filter(Boolean),
     ),

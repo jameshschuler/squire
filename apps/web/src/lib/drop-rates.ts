@@ -71,6 +71,18 @@ export function fromSource(description: string, from: string | null): string {
   return from ? `${description}, from ${from}` : description;
 }
 
+export function formatOpenChance(chance: number): string {
+  if (odds(chance) > 1) {
+    return `${percent(chance)} · 1 in ${formatNumber(odds(chance))} opens`;
+  }
+
+  return percent(chance) === "100%" ? "Every open" : `${percent(chance)} of opens`;
+}
+
+export function formatAmount(amount: ValueRange): string {
+  return amount.min === amount.max ? formatNumber(amount.min) : formatRange(amount);
+}
+
 function percent(chance: number): string {
   return `${PERCENT.format(chance * 100)}%`;
 }

@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { ActivitySource, DropRate, DropRateRange, ItemSource, ItemSummary } from "@squire/api/recipe-book";
 import {
   chanceDescription,
+  formatAmount,
   formatChance,
+  formatOpenChance,
   formatRateSteps,
   fromSource,
   itemRate,
@@ -110,5 +112,26 @@ describe("descriptions", () => {
     expect(fromSource("Chance per action of getting at least one", null)).toBe(
       "Chance per action of getting at least one",
     );
+  });
+});
+
+describe("formatOpenChance", () => {
+  it.each([
+    [0.264, "26.4% · 1 in 4 opens"],
+    [0.004, "0.4% · 1 in 250 opens"],
+    [0.8, "80% of opens"],
+    [1, "Every open"],
+  ])("formats %s", (chance, expected) => {
+    expect(formatOpenChance(chance)).toBe(expected);
+  });
+});
+
+describe("formatAmount", () => {
+  it.each([
+    [{ min: 1, max: 1 }, "1"],
+    [{ min: 5, max: 14 }, "5–14"],
+    [{ min: 100, max: 1000 }, "100–1,000"],
+  ])("formats %o", (amount, expected) => {
+    expect(formatAmount(amount)).toBe(expected);
   });
 });
