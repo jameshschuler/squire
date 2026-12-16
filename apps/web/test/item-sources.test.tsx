@@ -53,7 +53,7 @@ describe("ItemSources", () => {
     expect(screen.getByText("No known location")).toBeDefined();
   });
 
-  it("shows a chest by its name", async () => {
+  it("links a chest to its item page", async () => {
     const chest: ChestSource = {
       kind: "chest",
       id: "woodcutting_chest",
@@ -65,6 +65,9 @@ describe("ItemSources", () => {
     await renderWithRouter(<ItemSources sources={[chest]} />);
     expect(screen.getByText("Woodcutting chest")).toBeDefined();
     expect(screen.getByRole("listitem").textContent).toBe("Woodcutting chest");
+    expect(screen.getByRole("link", { name: "Woodcutting chest" }).getAttribute("href")).toBe(
+      "/items/woodcutting_chest",
+    );
   });
 
   it("shows a shop, with its location when known", async () => {

@@ -13,6 +13,7 @@ const book: RecipeBook = {
   loot: [],
   gear: [],
   pets: [],
+  chests: [],
   recipes: [
     {
       id: "r",

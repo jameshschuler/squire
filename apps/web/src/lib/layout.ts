@@ -4,6 +4,7 @@ export const ITEM_PAGES = [
   { path: "/materials", label: "Materials" },
   { path: "/food", label: "Food" },
   { path: "/loot", label: "Loot" },
+  { path: "/chests", label: "Chests" },
 ] as const;
 
 export type ItemPage = (typeof ITEM_PAGES)[number]["path"];

@@ -91,13 +91,12 @@ describe("ItemDetail", () => {
     expect(screen.queryByText(/at base rate/)).toBeNull();
   });
 
-  it("shows a crafted item's recipe, then what uses it, and no sources section when nothing drops it", async () => {
+  it("shows a crafted item's recipe, with no used-in or sources section when nothing uses or drops it", async () => {
     await renderItem("gold_bar");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Gold bar");
     expect(screen.getByText("common")).toBeDefined();
-    expect(sectionTitles()).toEqual(["Keywords", "Made by", "Used in"]);
+    expect(sectionTitles()).toEqual(["Keywords", "Made by"]);
     expect(section("Made by").getByRole("link", { name: /Smelt a gold bar/ })).toBeDefined();
-    expect(section("Used in").getByText("No recipe uses this.")).toBeDefined();
   });
 
   it("shows what uses a raw material, then where to get it, with its activity and location", async () => {

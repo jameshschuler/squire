@@ -6,7 +6,7 @@ import { renderWithRouter } from "./render-with-router";
 afterEach(cleanup);
 
 describe("ItemPageSwitch", () => {
-  it("links to materials, food and loot", async () => {
+  it("links to materials, food, loot and chests", async () => {
     await renderWithRouter(<ItemPageSwitch />);
     const nav = screen.getByRole("navigation", { name: "Item type" });
 
@@ -14,6 +14,7 @@ describe("ItemPageSwitch", () => {
       ["Materials", "/materials"],
       ["Food", "/food"],
       ["Loot", "/loot"],
+      ["Chests", "/chests"],
     ]);
   });
 });

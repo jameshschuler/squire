@@ -8,6 +8,7 @@ import { describe, expect, expectTypeOf, it } from "vitest";
 import {
   BASE_WORK_EFFICIENCY,
   SERVICE_TIERS,
+  coinChance,
   dropChance,
   getLootTableItemIds,
   getServiceKeywords,
@@ -148,6 +149,45 @@ describe("dropChance", () => {
     ["a missing table", [ref(1, ["gone"])], "weeping_willow_tear", 0],
   ])("counts %s", (_, refs, itemId, expected) => {
     expect(dropChance(refs, tables, itemId)).toBeCloseTo(expected, 10);
+  });
+});
+
+describe("chest tiers", () => {
+  const coins = { ...row(null, 10, 10, 100), isMoney: true };
+  const chestTable = {
+    id: "chest",
+    noDropChance: 0,
+    tableRows: [row("ore", 3), row("coal", 1)],
+    subTables: [
+      { type: "money", weight: 0.2, tableRows: [coins] },
+      { type: "rare", weight: 0.05, tableRows: [row("helmet", 1), row("boots", 1)] },
+      { type: "ethereal", weight: 0.25, tableRows: [] },
+    ],
+  } as unknown as LootTableDetail;
+  const tables = new Map([[chestTable.id, chestTable]]);
+  const refs = [{ isPrimary: false, type: [], rollAmount: 1, tables: ["chest"] }];
+
+  it.each([
+    ["a main row, in the share the tiers leave", "ore", 0.5 * 0.75],
+    ["a tier row, by the tier's weight", "helmet", 0.05 * 0.5],
+    ["an item the chest doesn't drop", "gold_ore", 0],
+  ])("rolls %s", (_, itemId, expected) => {
+    expect(dropChance(refs, tables, itemId)).toBeCloseTo(expected, 10);
+  });
+
+  it("gives nothing for a roll that lands in an empty tier", () => {
+    const all = ["ore", "coal", "helmet", "boots"].reduce((sum, itemId) => sum + itemsPerRoll(chestTable, itemId), 0);
+
+    expect(all + coinChance(refs, tables)).toBeCloseTo(0.75, 10);
+  });
+
+  it("counts coins from every money row", () => {
+    expect(coinChance(refs, tables)).toBeCloseTo(0.2, 10);
+    expect(coinChance([{ ...refs[0]!, rollAmount: 2 }], tables)).toBeCloseTo(1 - 0.8 ** 2, 10);
+  });
+
+  it("has no coins in a table without money rows", () => {
+    expect(coinChance([{ ...refs[0]!, tables: ["gone"] }], tables)).toBe(0);
   });
 });
 

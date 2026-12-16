@@ -616,6 +616,72 @@ describe("blueprints", () => {
   });
 });
 
+describe("chests", () => {
+  const [mining] = book.chests;
+
+  it("lists every item that opens, with its kind and rolls per open", () => {
+    expect(book.chests.map(({ id, kind, rolls }) => ({ id, kind, rolls }))).toEqual([
+      { id: "mining_chest", kind: "skilling", rolls: 4 },
+    ]);
+  });
+
+  it("groups drops by tier, main loot first, leaving out empty tiers", () => {
+    expect(mining?.tiers.map((tier) => tier.tier)).toEqual([
+      "main",
+      "money",
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+    ]);
+  });
+
+  it("gives each drop its chance per open and amount range, most likely first", () => {
+    const [first, ...rest] = mining!.tiers[0]!.items;
+
+    expect(first).toMatchObject({ id: "copper_ore", name: "Copper ore", amount: { min: 5, max: 14 } });
+    expect(first!.chance).toBeCloseTo(1 - (1 - (0.5 * 9) / 61) ** 4, 3);
+    expect(rest.every((drop) => drop.chance <= first!.chance)).toBe(true);
+  });
+
+  it("puts coins in one place, whichever tiers hold them", () => {
+    expect(mining?.coins).toMatchObject({ amount: { min: 10, max: 100 } });
+    expect(mining?.tiers.flatMap((tier) => tier.items).some((drop) => drop.name === "")).toBe(false);
+  });
+
+  it("names the kind from the chest's keywords", () => {
+    const data = structuredClone(sample) as unknown as GameData;
+    const chest = data.items.find((item) => item.id === "mining_chest")!;
+
+    chest.keywords = ["chest", "regional_chest"];
+    expect(buildRecipeBook(data).chests[0]?.kind).toBe("regional");
+    chest.keywords = ["chest"];
+    expect(buildRecipeBook(data).chests[0]?.kind).toBe("other");
+  });
+
+  it("gives items that only come from a chest an item page", () => {
+    expect(findItem(book, "shovel_axe")).toMatchObject({ id: "shovel_axe" });
+    expect(book.sources.shovel_axe?.map((source) => source.kind)).toEqual(["chest"]);
+  });
+
+  it("gives a chest that no activity drops its own item page", () => {
+    expect(findItem({ ...book, activities: [] }, "mining_chest")).toMatchObject({
+      id: "mining_chest",
+      name: "Mining chest",
+      effects: null,
+    });
+  });
+
+  it("counts a roll for each table a chest rolls on", () => {
+    const data = structuredClone(sample) as unknown as GameData;
+    const ref = data.items.find((item) => item.id === "mining_chest")!.tables![0]!;
+
+    ref.tables = [...ref.tables, ...ref.tables];
+    expect(buildRecipeBook(data).chests[0]?.rolls).toBe(8);
+  });
+});
+
 describe("pets", () => {
   it("gives each pet its description, adult icon and effects per level", () => {
     expect(book.pets).toEqual([
@@ -716,6 +782,7 @@ describe("recipeBookIcons", () => {
         recipes: [{ ...recipe!, icon: "", outputs: [], materials: [] }],
         activities: [],
         pets: [],
+        chests: [],
         foods: [],
         loot: [],
         gear: [],
