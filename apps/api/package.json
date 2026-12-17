@@ -14,11 +14,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fastify/compress": "^9.3.1",
+    "@fastify/compress": "^9.4.2",
     "@fastify/cors": "^11.4.3",
     "@walkscape-community/data-api-client": "workspace:*",
     "@walkscape-community/gear-optimizer": "workspace:*",
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.9"
   },
   "devDependencies": {
     "pino-pretty": "^13.0.0",
