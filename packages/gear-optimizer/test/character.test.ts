@@ -137,14 +137,27 @@ describe("parseCharacterExport", () => {
     expect(owned.some((item) => item.id.endsWith("_fine"))).toBe(false);
   });
 
-  it("lists the items carried or banked as fine", () => {
-    expect(parseCharacterExport(fixtureText).fineItems.sort()).toEqual(["coal", "ectoplasm_fish"]);
+  it("lists the items carried or banked as fine, with how many", () => {
+    const fineItems = parseCharacterExport(fixtureText).fineItems.sort((left, right) =>
+      left.id.localeCompare(right.id),
+    );
+
+    expect(fineItems).toEqual([
+      { id: "coal", count: 89 },
+      { id: "ectoplasm_fish", count: 27 },
+    ]);
+  });
+
+  it("adds up a fine item held in both the bank and the inventory", () => {
+    const text = JSON.stringify({ ...exportFixture, bank: { coal_fine: 3 }, inventory: { coal_fine: 2 } });
+
+    expect(parseCharacterExport(text).fineItems).toEqual([{ id: "coal", count: 5 }]);
   });
 
   it("leaves out fine items the export lists with none left", () => {
     const text = JSON.stringify({ ...exportFixture, inventory: { ectoplasm_fish_fine: 0 } });
 
-    expect(parseCharacterExport(text).fineItems).toEqual(["coal"]);
+    expect(parseCharacterExport(text).fineItems.map((item) => item.id)).toEqual(["coal"]);
   });
 
   it("reads the pet out with you and the rest of your pets, with their levels", () => {

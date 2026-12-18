@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useCharacterContext } from "@/contexts/character-context";
-import { ownedItemIds } from "@/lib/chest-drops";
+import { ownedItemIds } from "@/lib/owned-items";
 
 export function useOwnedItemIds(): Set<string> | null {
   const { character } = useCharacterContext();

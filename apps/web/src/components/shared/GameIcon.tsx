@@ -10,9 +10,15 @@ interface GameIconProps {
 
 type LoadState = { path: string; status: "loaded" | "failed" };
 
+const loadedPaths = new Set<string>();
+
 export function GameIcon({ path, size = 32, className }: GameIconProps) {
   const [load, setLoad] = useState<LoadState>();
-  const status = load?.path === path ? load.status : "loading";
+  const status = load?.path === path ? load.status : loadedPaths.has(path) ? "loaded" : "loading";
+  const markLoaded = () => {
+    loadedPaths.add(path);
+    setLoad({ path, status: "loaded" });
+  };
 
   if (!path) {
     return (
@@ -28,7 +34,7 @@ export function GameIcon({ path, size = 32, className }: GameIconProps) {
       key={path}
       ref={(img) => {
         if (status === "loading" && img?.complete && img.naturalWidth > 0) {
-          setLoad({ path, status: "loaded" });
+          markLoaded();
         }
       }}
       src={iconUrl(path)}
@@ -37,7 +43,7 @@ export function GameIcon({ path, size = 32, className }: GameIconProps) {
       alt=""
       loading="lazy"
       crossOrigin="anonymous"
-      onLoad={() => setLoad({ path, status: "loaded" })}
+      onLoad={markLoaded}
       onError={() => setLoad({ path, status: "failed" })}
       data-state={status}
       className={cn(

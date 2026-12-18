@@ -33,9 +33,12 @@ export interface OwnedPet {
   level: number;
 }
 
-export interface OwnedStack extends OwnedItem {
+export interface ItemStack {
+  id: string;
   count: number;
 }
+
+export interface OwnedStack extends ItemStack, OwnedItem {}
 
 export interface Character {
   name: string;
@@ -49,7 +52,7 @@ export interface Character {
   collectibles: string[];
   equipped: Partial<Record<EquipmentSlot, OwnedItem>>;
   owned: OwnedStack[];
-  fineItems: string[];
+  fineItems: ItemStack[];
   pets: OwnedPet[];
 }
 
@@ -154,9 +157,9 @@ export function parseCharacterExport(text: string): Character {
     owned: [...counts]
       .filter(([id, count]) => count > 0 && !id.endsWith(FINE_SUFFIX))
       .map(([id, count]) => ({ ...ownedItem(id), count })),
-    fineItems: [
-      ...new Set(held.flatMap(([id]) => (id.endsWith(FINE_SUFFIX) ? [id.slice(0, -FINE_SUFFIX.length)] : []))),
-    ],
+    fineItems: [...counts]
+      .filter(([id, count]) => count > 0 && id.endsWith(FINE_SUFFIX))
+      .map(([id, count]) => ({ id: id.slice(0, -FINE_SUFFIX.length), count })),
     pets: [...(data.pets?.pet ? [data.pets.pet] : []), ...(data.available_pets ?? [])].map(ownedPet),
   };
 }

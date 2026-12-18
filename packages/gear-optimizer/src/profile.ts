@@ -95,7 +95,7 @@ export function ownedFoods(profile: PlayerProfile, foods: FoodView[]): OwnedFood
   }
 
   const owned = new Set(profile.character.owned.map((item) => item.id));
-  const ownedFine = new Set(profile.character.fineItems);
+  const ownedFine = new Set(profile.character.fineItems.map((item) => item.id));
 
   return foods.flatMap((food) => [
     ...(owned.has(food.id) ? [normal(food)] : []),
