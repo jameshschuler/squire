@@ -499,7 +499,7 @@ describe("optimizeGear", () => {
 
     it("uses the fine buff only when the character has a fine one", () => {
       expect(eaten(character(["bug_bait"]))).toBe("bug_bait");
-      expect(eaten(character([], { fineItems: ["bug_bait"] }))).toBe("bug_bait:fine");
+      expect(eaten(character([], { fineItems: [{ id: "bug_bait", count: 1 }] }))).toBe("bug_bait:fine");
     });
 
     it("assumes every food at its best without a character", () => {
@@ -520,7 +520,7 @@ describe("optimizeGear", () => {
     });
 
     it("names a fine food as fine", () => {
-      const owned = character([], { fineItems: ["bug_bait"] });
+      const owned = character([], { fineItems: [{ id: "bug_bait", count: 1 }] });
       const suggestion = optimizeGear(gear, owned, mining);
 
       expect(setStatsBySource(gear, owned, mining, suggestion)[0]?.source).toBe("bug_bait (fine)");

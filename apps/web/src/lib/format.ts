@@ -70,6 +70,12 @@ export function formatNumber(value: number): string {
   return value.toLocaleString("en-US");
 }
 
+const compactNumber = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+export function formatCompactNumber(value: number): string {
+  return compactNumber.format(value);
+}
+
 export function formatStepCount(steps: number): string {
   return `${formatNumber(steps)} steps`;
 }

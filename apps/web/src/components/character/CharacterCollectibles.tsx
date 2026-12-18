@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { GameIcon } from "@/components/shared/GameIcon";
+import { IconTile } from "@/components/shared/IconTile";
 import { Section } from "@/components/shared/Section";
 import { collectionProgress, type CollectibleEntry } from "@/lib/collectibles";
-import { cn } from "@/lib/utils";
 
 export function CharacterCollectibles({ collection }: { collection: CollectibleEntry[] }) {
   const found = collection.filter((entry) => entry.owned).length;
@@ -17,9 +16,9 @@ export function CharacterCollectibles({ collection }: { collection: CollectibleE
               params={{ itemId: item.id }}
               aria-label={owned ? item.name : `${item.name}, not found yet`}
               title={item.name}
-              className="flex aspect-square items-center justify-center rounded-md border bg-muted/30"
+              className="block rounded-md outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
-              <GameIcon path={item.icon} size={36} className={cn(!owned && "opacity-25 brightness-0 dark:invert")} />
+              <IconTile icon={item.icon} iconSize={36} missing={!owned} />
             </Link>
           </li>
         ))}

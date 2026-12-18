@@ -1,5 +1,4 @@
 import { words, type ChestKind, type ChestTier, type ChestView } from "@squire/api/recipe-book";
-import type { Character } from "@walkscape-community/gear-optimizer";
 import { matchesWords } from "./match";
 
 export interface ChestGroup {
@@ -32,10 +31,6 @@ const TIER_LABELS: Record<ChestTier, string> = {
 
 export function tierLabel(tier: ChestTier): string {
   return TIER_LABELS[tier];
-}
-
-export function ownedItemIds(character: Character): Set<string> {
-  return new Set([...character.owned.map((stack) => stack.id), ...character.fineItems, ...character.collectibles]);
 }
 
 export function chestProgress(chest: ChestView, owned: Set<string>): ChestProgress {

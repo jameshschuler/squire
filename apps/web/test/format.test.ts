@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatDateTime,
+  formatCompactNumber,
   formatNumber,
   formatStepCount,
   formatEffect,
@@ -155,5 +156,17 @@ describe("formatNumber", () => {
     [8_041_266, "8,041,266"],
   ])("formats %i as %s", (value, expected) => {
     expect(formatNumber(value)).toBe(expected);
+  });
+});
+
+describe("formatCompactNumber", () => {
+  it.each([
+    [0, "0"],
+    [999, "999"],
+    [3_191, "3.2K"],
+    [45_000, "45K"],
+    [8_041_266, "8M"],
+  ])("formats %i as %s", (value, expected) => {
+    expect(formatCompactNumber(value)).toBe(expected);
   });
 });

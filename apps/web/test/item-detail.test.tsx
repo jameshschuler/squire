@@ -1,7 +1,11 @@
+import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, screen, within } from "@testing-library/react";
 import { buildRecipeBook, findItem, type GameData } from "@squire/api/recipe-book";
 import { ItemDetail } from "@/components/items/ItemDetail";
+import { CharacterProvider } from "@/contexts/character-context";
+import { CHARACTER_STORAGE_KEY, storeCharacter } from "@/lib/character";
+import exportFixture from "../../../fixtures/character/export.json";
 import sample from "../../../fixtures/api/gamedata-sample.json";
 import { renderWithRouter } from "./render-with-router";
 
@@ -9,8 +13,12 @@ const book = buildRecipeBook(sample as unknown as GameData);
 
 afterEach(cleanup);
 
+function renderDetail(detail: ReactNode) {
+  return renderWithRouter(<CharacterProvider>{detail}</CharacterProvider>);
+}
+
 async function renderItem(itemId: string) {
-  await renderWithRouter(<ItemDetail item={findItem(book, itemId)!} book={book} />);
+  await renderDetail(<ItemDetail item={findItem(book, itemId)!} book={book} />);
 }
 
 const sectionTitles = () => screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
@@ -39,7 +47,7 @@ describe("ItemDetail", () => {
   it("lists the recipes a blueprint unlocks, with no empty used in section", async () => {
     const withBlueprint = bagelUnlockedBy("bagel_blueprint");
 
-    await renderWithRouter(<ItemDetail item={findItem(withBlueprint, "bagel_blueprint")!} book={withBlueprint} />);
+    await renderDetail(<ItemDetail item={findItem(withBlueprint, "bagel_blueprint")!} book={withBlueprint} />);
     expect(section("Unlocks").getByText(/bagel/i)).toBeDefined();
     expect(sectionTitles()).not.toContain("Used in");
   });
@@ -47,7 +55,7 @@ describe("ItemDetail", () => {
   it("keeps the recipes an item is used in when it also unlocks one", async () => {
     const withBlueprint = bagelUnlockedBy("salt_crystal");
 
-    await renderWithRouter(<ItemDetail item={findItem(withBlueprint, "salt_crystal")!} book={withBlueprint} />);
+    await renderDetail(<ItemDetail item={findItem(withBlueprint, "salt_crystal")!} book={withBlueprint} />);
     expect(section("Unlocks").getByText(/bagel/i)).toBeDefined();
     expect(section("Used in").getByText(/dynamite/i)).toBeDefined();
   });
@@ -64,7 +72,7 @@ describe("ItemDetail", () => {
     data.lootTables[1]!.tableRows![1]!.rowItemID = "mummy_egg";
     const withEgg = buildRecipeBook(data);
 
-    await renderWithRouter(<ItemDetail item={findItem(withEgg, "mummy_egg")!} book={withEgg} />);
+    await renderDetail(<ItemDetail item={findItem(withEgg, "mummy_egg")!} book={withEgg} />);
     expect(section("Hatches into").getByRole("link", { name: "Mummy" }).getAttribute("href")).toBe("/pets/mummy");
   });
 
@@ -79,7 +87,7 @@ describe("ItemDetail", () => {
     } as GameData["items"][number]);
     const withCollectible = buildRecipeBook(data);
 
-    await renderWithRouter(<ItemDetail item={findItem(withCollectible, "rough_sun_stone")!} book={withCollectible} />);
+    await renderDetail(<ItemDetail item={findItem(withCollectible, "rough_sun_stone")!} book={withCollectible} />);
     expect(screen.getByText("0.13% · 1 in 767 actions").getAttribute("title")).toBe(
       "Chance per action of getting at least one",
     );
@@ -128,15 +136,60 @@ describe("ItemDetail", () => {
   it("tags a collectible", async () => {
     const goldBar = findItem(book, "gold_bar")!;
 
-    await renderWithRouter(<ItemDetail item={{ ...goldBar, isCollectible: true }} book={book} />);
+    await renderDetail(<ItemDetail item={{ ...goldBar, isCollectible: true }} book={book} />);
     expect(screen.getByText("Collectible")).toBeDefined();
+  });
+
+  describe("owned icon", () => {
+    function importCharacter(bank: Record<string, number>, collectibles: string[] = []) {
+      const exportText = JSON.stringify({ ...exportFixture, bank, inventory: {}, gear: {}, collectibles });
+
+      localStorage.setItem(CHARACTER_STORAGE_KEY, storeCharacter(exportText, new Date("2026-12-01T12:00:00Z")));
+    }
+
+    afterEach(() => localStorage.clear());
+
+    it("shows nothing when no character is imported", async () => {
+      await renderItem("gold_bar");
+      expect(screen.queryByText(/You (have|don't have)|found/i)).toBeNull();
+      expect(document.querySelector("[title*='You']")).toBeNull();
+    });
+
+    it("shows the item is owned when it's in the bank", async () => {
+      importCharacter({ gold_bar: 1200, gold_bar_fine: 34 });
+      await renderItem("gold_bar");
+      expect(screen.getByText("You have 1,234")).toBeDefined();
+      expect(screen.getByText("1.2K").getAttribute("aria-hidden")).toBe("true");
+    });
+
+    it("shows a collectible is owned once it's found", async () => {
+      const goldBar = findItem(book, "gold_bar")!;
+
+      importCharacter({}, ["gold_bar"]);
+      await renderDetail(<ItemDetail item={{ ...goldBar, isCollectible: true }} book={book} />);
+      expect(screen.getByText("Found")).toBeDefined();
+    });
+
+    it("shows a collectible isn't found yet", async () => {
+      const goldBar = findItem(book, "gold_bar")!;
+
+      importCharacter({});
+      await renderDetail(<ItemDetail item={{ ...goldBar, isCollectible: true }} book={book} />);
+      expect(screen.getByText("Not found yet")).toBeDefined();
+    });
+
+    it("shows the item isn't owned when the character doesn't have it", async () => {
+      importCharacter({ coal: 3 });
+      await renderItem("gold_bar");
+      expect(screen.getByText("You don't have this")).toBeDefined();
+    });
   });
 
   it("leaves out the tier badge on crafted gear, whose tiers are picked under Effects", async () => {
     const goldBar = findItem(book, "gold_bar")!;
     const tier = { quality: "uncommon" as const, effects: [] };
 
-    await renderWithRouter(
+    await renderDetail(
       <ItemDetail item={{ ...goldBar, effects: { steps: null, effects: [], tiers: [tier] } }} book={book} />,
     );
     expect(screen.queryByText("common")).toBeNull();
@@ -159,7 +212,7 @@ describe("ItemDetail", () => {
       ],
     };
 
-    await renderWithRouter(<ItemDetail item={{ ...goldBar, effects }} book={book} />);
+    await renderDetail(<ItemDetail item={{ ...goldBar, effects }} book={book} />);
     expect(sectionTitles().slice(0, 2)).toEqual(["Keywords", "Effects · 1,000 steps"]);
     const rows = section("Effects · 1,000 steps")
       .getAllByRole("row")
@@ -174,7 +227,7 @@ describe("ItemDetail", () => {
   it("shows keywords with spaces instead of underscores", async () => {
     const goldBar = findItem(book, "gold_bar")!;
 
-    await renderWithRouter(<ItemDetail item={{ ...goldBar, keywords: ["cooked_fish"] }} book={book} />);
+    await renderDetail(<ItemDetail item={{ ...goldBar, keywords: ["cooked_fish"] }} book={book} />);
     expect(section("Keywords").getByText("cooked fish")).toBeDefined();
   });
 });

@@ -18,6 +18,7 @@ import { itemRate } from "@/lib/drop-rates";
 import { petHatchingFrom } from "@/lib/pets";
 import { DropRateTags } from "./DropRateTags";
 import { ItemEffectsSection } from "./ItemEffectsSection";
+import { ItemIconTile } from "./ItemIconTile";
 import { ItemKeywords } from "./ItemKeywords";
 import { ItemSources } from "./ItemSources";
 
@@ -39,16 +40,16 @@ export function ItemDetail({ item, book }: ItemDetailProps) {
   return (
     <article className="space-y-6 pt-2">
       <BackButton />
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <h1 className="flex min-w-0 items-center gap-3 text-2xl font-semibold">
-          <GameIcon path={item.icon} size={48} />
-          {item.name}
-        </h1>
-        {item.isCollectible ? (
-          <CollectibleBadge />
-        ) : (
-          item.quality && !item.effects?.tiers.length && <QualityBadge quality={item.quality} />
-        )}
+      <div className="flex items-center gap-3">
+        <ItemIconTile itemId={item.id} icon={item.icon} isCollectible={item.isCollectible} />
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+          <h1 className="min-w-0 text-2xl font-semibold">{item.name}</h1>
+          {item.isCollectible ? (
+            <CollectibleBadge />
+          ) : (
+            item.quality && !item.effects?.tiers.length && <QualityBadge quality={item.quality} />
+          )}
+        </div>
       </div>
       {rate && (
         <div className="-mt-3">
