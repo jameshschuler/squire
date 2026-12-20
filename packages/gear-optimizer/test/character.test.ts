@@ -73,8 +73,8 @@ describe("toolSlots", () => {
     [20, 4],
     [49, 4],
     [50, 5],
-    [79, 5],
-    [80, 6],
+    [69, 5],
+    [70, 6],
     [99, 6],
   ])("character level %i has %i tool slots", (level, slots) => {
     expect(toolSlots(level)).toBe(slots);
