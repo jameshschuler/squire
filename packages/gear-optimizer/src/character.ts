@@ -81,7 +81,7 @@ export const MAX_LEVEL = 99;
 const CHARACTER_STEPS_PER_XP = 4.6;
 const BASE_TOOL_SLOTS = 3;
 const TOOL_SLOTS_BY_LEVEL = [
-  { level: 80, slots: 6 },
+  { level: 70, slots: 6 },
   { level: 50, slots: 5 },
   { level: 20, slots: 4 },
 ];
