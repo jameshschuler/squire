@@ -28,6 +28,20 @@ export const achievement = {
   cardFrontImage: "assets/achievements/card_fronts/bone_to_pick.png",
   cardBackImage: "assets/achievements/card_backs/yellow_normal.png",
   cardFrontBackgroundImage: "assets/achievements/card_front_backgrounds/yellow_front.png",
+  requirements: [
+    {
+      type: "historyData",
+      name: "achievements.singulars.requirements.activityGraveForage",
+      opposite: false,
+      requirement: { category: "actionCompleted", data: "graveyard_foraging", value: 5, distinct: false },
+    },
+    {
+      type: "historyData",
+      name: "achievements.singulars.requirements.craftBonePick",
+      opposite: false,
+      requirement: { category: "craftingCompleted", data: "craft_a_spectral_pickaxe", value: 1, distinct: false },
+    },
+  ],
 } satisfies AchievementDetail;
 
 export const reward = {

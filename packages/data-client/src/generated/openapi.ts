@@ -1476,7 +1476,7 @@ export interface paths {
                     /** @description Filter by canBeDropped */
                     canBeDropped?: "true" | "false";
                     /** @description Filter by keywords */
-                    keywords?: "log" | "fish" | "crustacean" | "chest" | "skilling_chest" | "tool" | "woodcutting_tool" | "hatchet" | "woodcutting" | "fishing_tool" | "fishing_rod" | "fishing" | "fishing_net" | "plant" | "ingredient" | "fibrous_plant" | "misc." | "mining_tool" | "pickaxe" | "mining" | "achievement_reward" | "global" | "artisan" | "skill_book" | "crafting" | "cooking_tool" | "cooking_knife" | "cooking" | "ore" | "bar" | "plank" | "food" | "cooked_fish" | "smithing" | "travelling" | "carpentry" | "processed" | "beverage" | "alcohol" | "upgradeable" | "carpentry_tool" | "saw" | "crafting_tool" | "screwdriver" | "magnifying_lens" | "trinketry" | "light_source" | "foraging" | "fishing_lure" | "trash" | "gem" | "rough_gem" | "light" | "skydisc" | "skis" | "agility" | "snowy" | "cutting_board" | "cooking_pot" | "spices" | "smithing_tool" | "smithing_hammer" | "fishing_bait" | "basket" | "water" | "chisel" | "ruler" | "wrench" | "ring" | "amulet" | "proper_gear" | "faction_reward" | "foraging_tool" | "trinket" | "gold_pan" | "magnetic" | "log_splitter" | "local_map" | "regional" | "jarvonia" | "gdte" | "trellin" | "climbing_gear" | "cooking_pan" | "life_vest" | "hunting" | "sickle" | "bug_catching_net" | "knife" | "nugget" | "socks" | "treasure_hunter_set" | "mushroom" | "fishing_cage" | "heavy" | "curiosity" | "weapon" | "shield" | "offcut" | "currency" | "ultra_light" | "adventuring_tool_set" | "diving_gear" | "aquatic" | "advanced_diving_gear" | "gathering" | "expert_diving_gear" | "syrenthia" | "fishing_spear" | "sandwich" | "memosphere" | "regional_chest" | "bellows" | "cut_gem" | "sander" | "pliers" | "erdwise" | "halfling_rebels" | "swamp" | "fishing_rod_rest" | "pet_egg" | "egg" | "hunting_product" | "spectral" | "hunting_bow" | "arrows" | "scissors" | "tailoring" | "pins" | "cutting_mat" | "toolbox" | "fabric" | "hide" | "leather" | "needle" | "utility" | "medium" | "hunting_trap" | "hunting_net" | "wrentmark" | "blueprint";
+                    keywords?: "log" | "fish" | "crustacean" | "chest" | "skilling_chest" | "tool" | "woodcutting_tool" | "hatchet" | "woodcutting" | "fishing_tool" | "fishing_rod" | "search_fishing" | "fishing_net" | "plant" | "ingredient" | "fibrous_plant" | "misc." | "mining_tool" | "pickaxe" | "mining" | "achievement_reward" | "global" | "artisan" | "skill_book" | "crafting" | "cooking_tool" | "cooking_knife" | "cooking" | "ore" | "bar" | "plank" | "food" | "cooked_fish" | "search_food" | "smithing" | "travelling" | "carpentry" | "processed" | "beverage" | "alcohol" | "search_beverage" | "upgradeable" | "carpentry_tool" | "saw" | "crafting_tool" | "screwdriver" | "magnifying_lens" | "trinketry" | "light_source" | "foraging" | "fishing_lure" | "trash" | "gem" | "rough_gem" | "light" | "skydisc" | "skis" | "agility" | "search_snowy" | "cutting_board" | "cooking_pot" | "spices" | "smithing_tool" | "smithing_hammer" | "fishing_bait" | "basket" | "water" | "chisel" | "ruler" | "wrench" | "ring" | "amulet" | "proper_gear" | "faction_reward" | "foraging_tool" | "trinket" | "gold_pan" | "magnetic" | "log_splitter" | "local_map" | "regional" | "jarvonia" | "gdte" | "trellin" | "climbing_gear" | "cooking_pan" | "life_vest" | "hunting" | "sickle" | "bug_catching_net" | "knife" | "nugget" | "socks" | "treasure_hunter_set" | "mushroom" | "fishing_cage" | "heavy" | "curiosity" | "weapon" | "shield" | "offcut" | "currency" | "ultra_light" | "adventuring_tool_set" | "diving_gear" | "aquatic" | "advanced_diving_gear" | "gathering" | "expert_diving_gear" | "syrenthia" | "fishing_spear" | "sandwich" | "memosphere" | "search_memosphere" | "regional_chest" | "bellows" | "cut_gem" | "sander" | "pliers" | "erdwise" | "halfling_rebels" | "swamp" | "fishing_rod_rest" | "pet_egg" | "egg" | "hunting_product" | "spectral" | "hunting_bow" | "arrows" | "scissors" | "tailoring" | "pins" | "cutting_mat" | "toolbox" | "fabric" | "hide" | "leather" | "needle" | "utility" | "medium" | "hunting_trap" | "hunting_net" | "wrentmark" | "blueprint";
                 };
                 header?: never;
                 path?: never;
@@ -5546,7 +5546,7 @@ export interface components {
             /** @description List of loot table ids */
             tables: string[];
         };
-        Requirement: components["schemas"]["MainSkillRequirement"] | components["schemas"]["MainSkillTypeRequirement"] | components["schemas"]["LocationHasKeywordsRequirement"] | components["schemas"]["AchievementPointRequirement"] | components["schemas"]["DistinctKeywordItemsEquippedRequirement"] | components["schemas"]["DistinctKeywordItemInInventoryRequirement"] | components["schemas"]["HistoryDataRequirement"] | components["schemas"]["RealmRequirement"] | components["schemas"]["TravelingRequirement"] | components["schemas"]["ServiceRequirement"] | components["schemas"]["GameDataRequirement"] | components["schemas"]["CharacterLevelRequirement"] | components["schemas"]["SkillLevelRequirement"] | components["schemas"]["SkillTypeLevelRequirement"] | components["schemas"]["ActivityTypeRequirement"] | components["schemas"]["TotalSkillLevelRequirement"] | components["schemas"]["TotalSkillLevelUpsRequirement"] | components["schemas"]["InputKeywordWithLevelRequirement"] | components["schemas"]["ItemAnywhereRequirement"] | components["schemas"]["ItemAnywhereWithYouRequirement"] | components["schemas"]["KeywordEquippedRequirement"] | components["schemas"]["KeywordWithLevelEquippedRequirement"] | components["schemas"]["ItemEquippedRequirement"] | components["schemas"]["AbilityAvailableRequirement"] | components["schemas"]["HaveCoinsRequirement"] | components["schemas"]["CollectiblesOwnedRequirement"] | components["schemas"]["ExploreRealmRequirement"] | components["schemas"]["TotalWealthRequirement"] | components["schemas"]["ClosedBetaTesterRequirement"] | components["schemas"]["HighestSupporterTierRequirement"] | components["schemas"]["IronfootRequirement"] | components["schemas"]["ItemsGainedRequirement"] | components["schemas"]["SupporterLifetimeMonthsRequirement"] | components["schemas"]["SupporterLifetimeValueRequirement"] | components["schemas"]["SupporterTierRequirement"] | components["schemas"]["TotalStepsRequirement"] | components["schemas"]["TotalStepsRequirement"];
+        Requirement: components["schemas"]["MainSkillRequirement"] | components["schemas"]["MainSkillTypeRequirement"] | components["schemas"]["LocationHasKeywordsRequirement"] | components["schemas"]["AchievementPointRequirement"] | components["schemas"]["DistinctKeywordItemsEquippedRequirement"] | components["schemas"]["DistinctKeywordItemInInventoryRequirement"] | components["schemas"]["HistoryDataRequirement"] | components["schemas"]["RealmRequirement"] | components["schemas"]["TravelingRequirement"] | components["schemas"]["ServiceRequirement"] | components["schemas"]["GameDataRequirement"] | components["schemas"]["CharacterLevelRequirement"] | components["schemas"]["SkillLevelRequirement"] | components["schemas"]["SkillTypeLevelRequirement"] | components["schemas"]["ActivityTypeRequirement"] | components["schemas"]["TotalSkillLevelRequirement"] | components["schemas"]["TotalSkillLevelUpsRequirement"] | components["schemas"]["InputKeywordWithLevelRequirement"] | components["schemas"]["ItemAnywhereRequirement"] | components["schemas"]["ItemAnywhereWithYouRequirement"] | components["schemas"]["KeywordEquippedRequirement"] | components["schemas"]["KeywordWithLevelEquippedRequirement"] | components["schemas"]["ItemEquippedRequirement"] | components["schemas"]["AbilityAvailableRequirement"] | components["schemas"]["HaveCoinsRequirement"] | components["schemas"]["CollectiblesOwnedRequirement"] | components["schemas"]["ExploreRealmRequirement"] | components["schemas"]["TotalWealthRequirement"] | components["schemas"]["ClosedBetaTesterRequirement"] | components["schemas"]["HighestSupporterTierRequirement"] | components["schemas"]["IronfootRequirement"] | components["schemas"]["ItemsGainedRequirement"] | components["schemas"]["SupporterLifetimeMonthsRequirement"] | components["schemas"]["SupporterLifetimeValueRequirement"] | components["schemas"]["SupporterTierRequirement"] | components["schemas"]["TotalStepsRequirement"] | components["schemas"]["UnlockedRequirement"] | components["schemas"]["CraftingTypeRequirement"] | components["schemas"]["EarnedWealthRequirement"] | components["schemas"]["GearSlotEquippedRequirement"] | components["schemas"]["HaveItemStackRequirement"] | components["schemas"]["ItemQualityEquippedRequirement"] | components["schemas"]["ItemsWithKeywordCraftedRequirement"] | components["schemas"]["MinimumSkillLevelRequirement"] | components["schemas"]["OverencumberedRequirement"] | components["schemas"]["PetAmountRequirement"] | components["schemas"]["PetsHatchedRequirement"] | components["schemas"]["StacksInBankRequirement"] | components["schemas"]["WorkEfficiencyAtRequirement"];
         MainSkillRequirement: {
             name?: string | null;
             opposite: boolean;
@@ -5635,6 +5635,12 @@ export interface components {
                 data?: string;
                 value: number;
                 distinct: boolean;
+                keywords?: string[];
+                identifiers?: {
+                    /** @enum {string} */
+                    type: "rarity" | "keyword";
+                    id: string;
+                }[];
             };
         };
         RealmRequirement: {
@@ -5939,8 +5945,11 @@ export interface components {
              */
             type: "itemsGained";
             requirement: {
-                keywords: string[];
                 amount: number;
+                items?: string[];
+                keywords?: string[];
+                tag?: string;
+                quality?: string;
             };
         };
         SupporterLifetimeMonthsRequirement: {
@@ -5986,9 +5995,177 @@ export interface components {
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            type: "totalSteps" | "unlocked";
+            type: "totalSteps";
             requirement: {
                 steps: number;
+            };
+        };
+        UnlockedRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "unlocked";
+            requirement: {
+                data: string;
+            };
+        };
+        CraftingTypeRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "craftingType";
+            requirement: {
+                skill: string;
+            };
+        };
+        EarnedWealthRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "earnedWealth";
+            requirement: {
+                amount: number;
+            };
+        };
+        GearSlotEquippedRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "gearSlotEquipped";
+            requirement: {
+                slots: string[];
+                bothRings: boolean;
+            };
+        };
+        HaveItemStackRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "haveItemStack";
+            requirement: {
+                item: string | null;
+                keywords: string[];
+                quantity: number;
+            };
+        };
+        ItemQualityEquippedRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "itemQualityEquipped";
+            requirement: {
+                quality: string;
+                type: string;
+                quantity: number;
+            };
+        };
+        ItemsWithKeywordCraftedRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "itemsWithKeywordCrafted";
+            requirement: {
+                keyword: string;
+                amount: number;
+            };
+        };
+        MinimumSkillLevelRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "minimumSkillLevel";
+            requirement: {
+                level: number;
+            };
+        };
+        OverencumberedRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "overencumbered";
+            requirement: Record<string, unknown>;
+        };
+        PetAmountRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "petAmount";
+            requirement: {
+                pet: string | null;
+                keywords: string[];
+                rare: boolean;
+                level: number | null;
+                xp: number | null;
+                stage: string;
+                canBeHigherStage: boolean;
+                amount: number;
+            };
+        };
+        PetsHatchedRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "petsHatched";
+            requirement: {
+                amount: number;
+            };
+        };
+        StacksInBankRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "stacksInBank";
+            requirement: {
+                stacks: number;
+            };
+        };
+        WorkEfficiencyAtRequirement: {
+            name?: string | null;
+            opposite: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "workEfficiencyAt";
+            requirement: {
+                atMaximum: boolean;
+                atPercentage: number;
             };
         };
         /** @description Represents a stat associated with an attribute */
@@ -6289,7 +6466,11 @@ export interface components {
             /** @example pink_front.png */
             cardFrontBackgroundImage: string;
         };
-        AchievementDetail: components["schemas"]["AchievementListItem"] & Record<string, unknown>;
+        AchievementDetail: components["schemas"]["AchievementListItem"] & {
+            /** @description The requirements to complete the achievement */
+            requirements: components["schemas"]["AchievementsRequirement"][];
+        };
+        AchievementsRequirement: components["schemas"]["ActivityTypeRequirement"] | components["schemas"]["CharacterLevelRequirement"] | components["schemas"]["CraftingTypeRequirement"] | components["schemas"]["DistinctKeywordItemInInventoryRequirement"] | components["schemas"]["DistinctKeywordItemsEquippedRequirement"] | components["schemas"]["EarnedWealthRequirement"] | components["schemas"]["ExploreRealmRequirement"] | components["schemas"]["GameDataRequirement"] | components["schemas"]["GearSlotEquippedRequirement"] | components["schemas"]["HaveItemStackRequirement"] | components["schemas"]["HistoryDataRequirement"] | components["schemas"]["ItemAnywhereRequirement"] | components["schemas"]["ItemEquippedRequirement"] | components["schemas"]["ItemQualityEquippedRequirement"] | components["schemas"]["ItemsGainedRequirement"] | components["schemas"]["ItemsWithKeywordCraftedRequirement"] | components["schemas"]["MinimumSkillLevelRequirement"] | components["schemas"]["OverencumberedRequirement"] | components["schemas"]["PetAmountRequirement"] | components["schemas"]["PetsHatchedRequirement"] | components["schemas"]["SkillLevelRequirement"] | components["schemas"]["StacksInBankRequirement"] | components["schemas"]["TotalSkillLevelUpsRequirement"] | components["schemas"]["TotalStepsRequirement"] | components["schemas"]["UnlockedRequirement"] | components["schemas"]["WorkEfficiencyAtRequirement"];
         ActivityListItem: {
             /** @description Unique identifier for the activity */
             id: string;
@@ -6389,6 +6570,8 @@ export interface components {
             name: string;
             /** @description URL to the building's icon image */
             icon: string;
+            /** @description URL to a small version of the building's icon, sized to sit inline with text */
+            smallIcon: string;
         };
         BuildingDetail: components["schemas"]["BuildingListItem"] & {
             /**
@@ -6407,7 +6590,12 @@ export interface components {
              * @example Grand Duchy of Trellin-Erdwise
              */
             name: string;
+            /** @description URL to the faction's coat of arms */
             icon: string;
+            /** @description URL to a small version of the faction's icon, sized to sit inline with text */
+            smallIcon: string;
+            /** @description URL to the realm's icon. Only realms have one */
+            realmIcon?: string;
             /**
              * @description ARGB hex string
              * @example ffbbdefb
@@ -7043,6 +7231,8 @@ export interface components {
             name: string;
             /** @description Icon representing the location */
             icon: string;
+            /** @description URL to a small version of the location's icon, sized to sit inline with text */
+            smallIcon: string;
             /**
              * @description ID of the main faction associated with the location
              * @example jarvonia
@@ -7194,6 +7384,8 @@ export interface components {
             id: string;
             /** @description Name of the pet */
             name: string;
+            /** @description URL to the pet's icon image */
+            icon: string;
             /** @description Description of the pet */
             desc: string;
             /** @description Unique identifier for the rare version of the pet */
@@ -7317,8 +7509,10 @@ export interface components {
             name: components["schemas"]["name"];
             relatedSkills: components["schemas"]["relatedSkills"];
             icon: components["schemas"]["icon"];
-            requirements: components["schemas"]["requirements"];
-            visibilityRequirements?: components["schemas"]["requirements"] & unknown;
+            /** @description The requirements for the recipe */
+            requirements: components["schemas"]["RecipesRequirement"][];
+            /** @description The visibility requirements for the recipe */
+            visibilityRequirements?: components["schemas"]["RecipesVisibilityRequirement"][];
         };
         /** @description The unique identifier of the recipe */
         id: string;
@@ -7328,9 +7522,8 @@ export interface components {
         relatedSkills: components["schemas"]["SkillsEnum"][];
         /** @description The icon representing the recipe */
         icon: string;
-        /** @description The requirements for the recipe */
-        requirements: components["schemas"]["RecipesRequirement"][];
         RecipesRequirement: components["schemas"]["ServiceRequirement"] | components["schemas"]["SkillLevelRequirement"];
+        RecipesVisibilityRequirement: components["schemas"]["UnlockedRequirement"];
         /** @description A recipe detail */
         RecipeDetail: components["schemas"]["RecipeListItem"] & {
             /** @description List of keyword ids associated with the activity */
@@ -7365,6 +7558,8 @@ export interface components {
         RewardListItem: {
             /** @description Unique identifier for the reward */
             id: string;
+            /** @description URL to the reward's icon image. Not every reward has one */
+            icon?: string;
             /** @description List of keywords associated with the reward */
             keywords?: string[];
             /**
@@ -7415,6 +7610,8 @@ export interface components {
             name: string;
             /** @description URL to the service's icon image */
             icon: string;
+            /** @description URL to a small version of the service's icon, sized to sit inline with text */
+            smallIcon: string;
         };
         ServiceDetail: components["schemas"]["ServiceListItem"] & {
             /**
@@ -7503,6 +7700,8 @@ export interface components {
                 type: string;
                 /** @description Icon representing the option */
                 icon: string;
+                /** @description Small version of the option's icon, sized to sit inline with text */
+                smallIcon?: string;
                 /** @description List of currencies associated with the option */
                 currencies: {
                     /**
@@ -7542,7 +7741,6 @@ export interface components {
             name: string;
             icon?: string;
             type: components["schemas"]["StatType"];
-            keyword?: string;
         };
         /**
          * @description Stat ID
@@ -7560,7 +7758,6 @@ export interface components {
             name: string;
             icon?: string;
             type: components["schemas"]["StatType"];
-            keyword?: string;
         };
         TerrainModifierListItem: {
             /** @example 2_light_sources */
@@ -7721,6 +7918,19 @@ export type SupporterLifetimeMonthsRequirement = components['schemas']['Supporte
 export type SupporterLifetimeValueRequirement = components['schemas']['SupporterLifetimeValueRequirement'];
 export type SupporterTierRequirement = components['schemas']['SupporterTierRequirement'];
 export type TotalStepsRequirement = components['schemas']['TotalStepsRequirement'];
+export type UnlockedRequirement = components['schemas']['UnlockedRequirement'];
+export type CraftingTypeRequirement = components['schemas']['CraftingTypeRequirement'];
+export type EarnedWealthRequirement = components['schemas']['EarnedWealthRequirement'];
+export type GearSlotEquippedRequirement = components['schemas']['GearSlotEquippedRequirement'];
+export type HaveItemStackRequirement = components['schemas']['HaveItemStackRequirement'];
+export type ItemQualityEquippedRequirement = components['schemas']['ItemQualityEquippedRequirement'];
+export type ItemsWithKeywordCraftedRequirement = components['schemas']['ItemsWithKeywordCraftedRequirement'];
+export type MinimumSkillLevelRequirement = components['schemas']['MinimumSkillLevelRequirement'];
+export type OverencumberedRequirement = components['schemas']['OverencumberedRequirement'];
+export type PetAmountRequirement = components['schemas']['PetAmountRequirement'];
+export type PetsHatchedRequirement = components['schemas']['PetsHatchedRequirement'];
+export type StacksInBankRequirement = components['schemas']['StacksInBankRequirement'];
+export type WorkEfficiencyAtRequirement = components['schemas']['WorkEfficiencyAtRequirement'];
 export type AttrStat = components['schemas']['AttrStat'];
 export type ExperienceAction = components['schemas']['ExperienceAction'];
 export type RollLootTableAction = components['schemas']['RollLootTableAction'];
@@ -7748,6 +7958,7 @@ export type AbilityDetail = components['schemas']['AbilityDetail'];
 export type AbilitiesRequirement = components['schemas']['AbilitiesRequirement'];
 export type AchievementListItem = components['schemas']['AchievementListItem'];
 export type AchievementDetail = components['schemas']['AchievementDetail'];
+export type AchievementsRequirement = components['schemas']['AchievementsRequirement'];
 export type ActivityListItem = components['schemas']['ActivityListItem'];
 export type SkillsEnum = components['schemas']['SkillsEnum'];
 export type ActivitiesRequirement = components['schemas']['ActivitiesRequirement'];
@@ -7803,8 +8014,8 @@ export type Id = components['schemas']['id'];
 export type Name = components['schemas']['name'];
 export type RelatedSkills = components['schemas']['relatedSkills'];
 export type Icon = components['schemas']['icon'];
-export type Requirements = components['schemas']['requirements'];
 export type RecipesRequirement = components['schemas']['RecipesRequirement'];
+export type RecipesVisibilityRequirement = components['schemas']['RecipesVisibilityRequirement'];
 export type RecipeDetail = components['schemas']['RecipeDetail'];
 export type RecipeMaterialOptions = components['schemas']['RecipeMaterialOptions'];
 export type SimpleItemReward = components['schemas']['SimpleItemReward'];
