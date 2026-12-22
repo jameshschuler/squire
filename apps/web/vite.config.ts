@@ -10,7 +10,7 @@ const DAY_SECONDS = 24 * 60 * 60;
 
 export default defineConfig({
   plugins: [
-    tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    tanstackRouter({ target: "react" }),
     react(),
     tailwindcss(),
     VitePWA({
