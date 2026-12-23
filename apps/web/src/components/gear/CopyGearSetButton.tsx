@@ -56,8 +56,7 @@ export function CopyGearSetButton({ picks }: { picks: GearPick[] }) {
         className="w-full bg-background"
       >
         {state === "copied" ? <Check /> : <Copy />}
-        {state === "copied" ? "Copied" : "Copy"}
-        <span className="sr-only"> gear set for WalkScape</span>
+        {state === "copied" ? "Copied" : "Copy"} <span className="sr-only">gear set for WalkScape</span>
       </Button>
       <p className="text-xs text-destructive empty:hidden" role="status">
         {state === "copied" && <span className="sr-only">Copied</span>}
