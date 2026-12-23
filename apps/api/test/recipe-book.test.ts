@@ -15,7 +15,7 @@ import {
   type GameData,
   type RecipeBook,
 } from "../src/recipe-book/index.js";
-import type { ItemDetail, ServiceTier } from "@walkscape-community/data-api-client";
+import type { ItemDetail, ServiceTier, UnlockedRequirement } from "@walkscape-community/data-api-client";
 import foodItems from "../../../fixtures/api/foods.json";
 import gearItems from "../../../fixtures/api/gear.json";
 import lootItems from "../../../fixtures/api/loot.json";
@@ -152,6 +152,7 @@ describe("buildRecipeBook", () => {
           id: `${tier}_forge`,
           name: `${tier} forge`,
           icon: "",
+          smallIcon: "",
           tier,
           serviceType: "crafting",
           keywords: ["forge"],
@@ -161,6 +162,7 @@ describe("buildRecipeBook", () => {
         id,
         name: id,
         icon: "",
+        smallIcon: "",
         faction: "jarvonia",
         keywords: [],
         serviceList: tiers.map((tier) => `${tier}_forge`),
@@ -539,14 +541,14 @@ describe("findRecipesByOutput / findRecipesByMaterial", () => {
 });
 
 describe("blueprints", () => {
-  const unlocked = (data: string, opposite = false) => ({
+  const unlocked = (data: string, opposite = false): UnlockedRequirement => ({
     type: "unlocked",
     name: "",
     opposite,
     requirement: { data },
   });
 
-  function withBlueprints(...requirements: ReturnType<typeof unlocked>[]): RecipeBook {
+  function withBlueprints(...requirements: UnlockedRequirement[]): RecipeBook {
     const data = structuredClone(sample) as unknown as GameData;
 
     for (const [id, name] of [
@@ -562,8 +564,7 @@ describe("blueprints", () => {
       } as GameData["items"][number]);
     }
 
-    data.recipes.find((recipe) => recipe.id === "bake_a_bagel")!.visibilityRequirements =
-      requirements as unknown as GameData["recipes"][number]["visibilityRequirements"];
+    data.recipes.find((recipe) => recipe.id === "bake_a_bagel")!.visibilityRequirements = requirements;
     data.rewards[0]!.rewardItems[0]!.id = "bagel_blueprint";
 
     return buildRecipeBook(data);

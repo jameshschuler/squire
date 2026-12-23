@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.6
+
+Types regenerated from the API's latest spec.
+
+- `UnlockedRequirement` is now a real requirement type with the `{ data: "<item id>" }` payload the API sends, and a recipe's `visibilityRequirements` are typed as `UnlockedRequirement[]`. This replaces the wrong `unlocked` type that 0.0.5 filed under total steps.
+- Achievement details now type their `requirements`, as the new `AchievementsRequirement` union.
+- 12 more new requirement types: crafting type, earned wealth, gear slot equipped, have item stack, item quality equipped, items with keyword crafted, minimum skill level, overencumbered, pet amount, pets hatched, stacks in bank and work efficiency at.
+- Buildings, factions, locations and services have a `smallIcon`, sized to sit inline with text. Factions can also have a `realmIcon`, pets an `icon` and rewards an optional `icon`.
+- History data requirements can name `keywords` and `identifiers`. Items gained requirements can name `items`, `tag` or `quality`, so `keywords` is now optional.
+- Stats no longer have a `keyword`.
+- The items search `keywords` filter renamed `fishing` to `search_fishing` and `snowy` to `search_snowy`, and added `search_food`, `search_beverage` and `search_memosphere`.
+
 ## 0.0.5
 
 Types regenerated from the API's latest spec.
