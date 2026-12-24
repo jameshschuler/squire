@@ -18,7 +18,12 @@ export function CharacterPets({ pets }: { pets: PetEntry[] }) {
               title={pet.name}
               className="block rounded-md outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
-              <IconTile icon={pet.icon} iconSize={36} missing={level === null} corner={level} />
+              <IconTile
+                icon={pet.icon}
+                iconSize={36}
+                missing={level === null}
+                corner={level === null ? null : `Lvl ${level}`}
+              />
               <span className="sr-only">
                 {level === null ? `${pet.name}, not found yet` : `${pet.name}, level ${level}`}
               </span>
