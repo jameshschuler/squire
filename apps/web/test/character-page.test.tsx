@@ -285,6 +285,15 @@ describe("Character page", () => {
     ]);
   });
 
+  it("labels each owned pet's level in the corner of its tile", async () => {
+    serveGearData();
+    localStorage.setItem(CHARACTER_STORAGE_KEY, saved);
+    await renderPage();
+    const list = await screen.findByRole("list", { name: "Pets" });
+
+    expect([...list.querySelectorAll("[aria-hidden]")].map((corner) => corner.textContent)).toEqual(["Lvl 1", "Lvl 2"]);
+  });
+
   it("shows no pets until gear data loads", async () => {
     localStorage.setItem(CHARACTER_STORAGE_KEY, saved);
     await renderPage();
