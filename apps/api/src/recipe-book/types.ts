@@ -18,7 +18,7 @@ export {
 } from "@walkscape-community/gear-optimizer";
 
 // Bump whenever the RecipeBook shape changes, so cached copies on devices refresh.
-export const RECIPE_BOOK_SCHEMA = 42;
+export const RECIPE_BOOK_SCHEMA = 43;
 
 export interface ValueRange {
   min: number;
@@ -218,6 +218,15 @@ export interface PetPage {
   levels: PetLevelView[];
 }
 
+export interface RouteView {
+  id: string;
+  name: string;
+  icon: string;
+  skill: SkillLevel;
+  distance: number;
+  locations: LocationSummary[];
+}
+
 // `updatedAt` is when the API loaded this game data from WalkScape (an ISO date).
 export interface RecipeBook {
   schema: number;
@@ -230,5 +239,6 @@ export interface RecipeBook {
   gear: ItemWithEffects[];
   pets: PetPage[];
   chests: ChestView[];
+  routes: RouteView[];
   sources: Record<string, ItemSource[]>;
 }

@@ -9,6 +9,7 @@ import type {
   PetDetail,
   RecipeDetail,
   RewardDetail,
+  RouteDetail,
   ServiceDetail,
   ShopDetail,
   SkillDetail,
@@ -31,6 +32,7 @@ export interface GameData {
   rewards: RewardDetail[];
   pets: PetDetail[];
   keywords: KeywordDetail[];
+  routes: RouteDetail[];
   gameIds: Record<string, string>;
 }
 

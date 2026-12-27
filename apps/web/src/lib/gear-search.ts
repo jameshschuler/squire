@@ -2,6 +2,8 @@ import { GOALS, type GoalId } from "@walkscape-community/gear-optimizer";
 
 export interface GearSearch {
   target?: string;
+  from?: string;
+  to?: string;
   location?: string;
   goals?: string;
 }
@@ -11,6 +13,8 @@ export const MAX_GOALS = 3;
 export function validateGearSearch(search: Record<string, unknown>): GearSearch {
   return {
     target: typeof search.target === "string" ? search.target : undefined,
+    from: typeof search.from === "string" ? search.from : undefined,
+    to: typeof search.to === "string" ? search.to : undefined,
     location: typeof search.location === "string" ? search.location : undefined,
     goals: typeof search.goals === "string" ? search.goals : undefined,
   };

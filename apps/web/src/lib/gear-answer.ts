@@ -3,6 +3,7 @@ import {
   goalStats,
   levelBonus,
   locationBonuses,
+  ROUTE_ACTIONS,
   setStats,
   setStatsBySource,
   skillLevelOf,
@@ -53,13 +54,17 @@ export function gearAnswer(
     suggestion,
     location: location && tiles.length > 0 ? { name: location.name, region: location.region, tiles } : null,
     stats: statGroups(lines, parts, goalStats(suggestion.goals), stepsTile(suggestion)),
-    breakdown: stepsBreakdown({
-      workRequired: optimize.workRequired,
-      levelBonus: parts.level,
-      cap: parts.cap,
-      result: suggestion.result,
-      sources: setStatsBySource(gear, profile, optimize, suggestion),
-    }),
+    // The breakdown walks one route's formula, so a trip over several routes has none.
+    breakdown:
+      (optimize.legs?.length ?? 1) > 1
+        ? []
+        : stepsBreakdown({
+            workRequired: optimize.workRequired,
+            levelBonus: parts.level,
+            cap: parts.cap,
+            result: suggestion.result,
+            sources: setStatsBySource(gear, profile, optimize, suggestion),
+          }),
     notes: answerNotes(suggestion, target, profile.kind === "character" ? level : null),
     toolSlots: toolSlotsOf(profile),
   };
@@ -75,18 +80,33 @@ export function answerNotes(suggestion: GearSuggestion, target: GearTarget, skil
   const lacking =
     missing.length > 0 ? [`You don't have the gear this needs: ${missing.join(", ")}. The set leaves it out.`] : [];
   const before = [...tooLow, ...lacking];
+  const after = target.kind === "travel" ? [tripNote(target, suggestion.result.steps)] : [];
 
   if (suggestion.picks.length === 0 && !suggestion.pet && !suggestion.food) {
-    return [...before, suggestion.margin ? "No gear found that helps." : "No gear helps with this."];
+    return [...before, suggestion.margin ? "No gear found that helps." : "No gear helps with this.", ...after];
   }
 
-  return before;
+  return [...before, ...after];
+}
+
+function tripNote(target: GearTarget, stepsPerAction: number): string {
+  const routes = target.legs?.length ?? 1;
+  const actions = ROUTE_ACTIONS * routes;
+  const total = formatNumber(Math.round(stepsPerAction * actions));
+
+  if (routes === 1) {
+    return `The whole route takes ${total} steps: ${actions} travel actions of ${formatNumber(stepsPerAction)}, fewer with double action.`;
+  }
+
+  const via = target.locations.slice(1, -1).map((stop) => stop.name);
+
+  return `The whole trip takes ${total} steps over ${routes} routes, via ${via.join(", ")}: ${actions} travel actions, fewer with double action.`;
 }
 
 export function stepsTile({ result, goals }: GearSuggestion): StatTile {
   return {
     key: "steps",
-    value: formatNumber(result.steps),
+    value: formatNumber(Math.round(result.steps * 10) / 10),
     label: "Steps per action",
     details: [],
     highlight: goals.includes("steps"),

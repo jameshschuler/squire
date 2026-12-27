@@ -110,7 +110,8 @@ export function optimizeGear(
   const deadline = start + timeBudgetMs;
   const checked = goals.slice(0, checkedGoals);
   const targetLocations = new Set(target.locationIds);
-  const locations = gear.locations.filter((location) => targetLocations.has(location.id));
+  const stops = gear.locations.filter((location) => targetLocations.has(location.id));
+  const locations = target.traveling && stops.length > 0 ? [routeLocation(target.locationIds, stops)] : stops;
   const owned = ownedGear(profile, gear.items);
   const capacityOf = (slot: GearType) => slotCapacity(slot, toolSlotsOf(profile));
   const needs = target.needs.filter((need) => canMeetNeed(need, owned, capacityOf));
@@ -361,6 +362,26 @@ function usefulEfficiency(target: WorkTarget, level: number, groups: SlotGroup[]
   const penalties = groups.reduce((sum, { capacity, choices }) => sum + topSum(choices.map(penaltyOf), capacity), 0);
 
   return Math.max(efficiencyCap(target) - (stepsPerAction(target, level, NO_STATS).efficiency - 1) + penalties, 0);
+}
+
+// A route counts a realm or keyword bonus only when it holds at every stop, so it's sure to apply the whole way.
+function routeLocation(routeOrder: string[], found: LocationView[]): LocationView {
+  const byId = new Map(found.map((stop) => [stop.id, stop]));
+  const stops = routeOrder.flatMap((id) => byId.get(id) ?? []);
+  const shared = (values: (stop: LocationView) => string[]) =>
+    stops.map(values).reduce((kept, next) => {
+      const here = new Set(next);
+
+      return kept.filter((value) => here.has(value));
+    });
+
+  return {
+    id: stops.map((stop) => stop.id).join("+"),
+    name: stops.map((stop) => stop.name).join(" to "),
+    region: [...new Set(stops.map((stop) => stop.region))].join(" to "),
+    realms: shared((stop) => stop.realms),
+    keywords: shared((stop) => stop.keywords),
+  };
 }
 
 // Locations where every location-based gear bonus applies the same way give the same answer, so only

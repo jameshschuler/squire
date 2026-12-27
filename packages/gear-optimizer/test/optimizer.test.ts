@@ -315,6 +315,57 @@ describe("optimizeGear", () => {
     expect(picked(gear, BEST_IN_GAME, { ...mining, locationIds: ["town"] })).toEqual(["trellin_badge"]);
   });
 
+  describe("travelling", () => {
+    const traveling: GearCondition = { type: "traveling", opposite: false, requirement: {} };
+    const inRealm = (realm: string): GearCondition => ({ type: "realm", opposite: false, requirement: { realm } });
+    const route = { ...mining, skill: "agility", level: 1, maxWorkEfficiency: null, traveling: true };
+    const stops = [
+      { id: "kallaheim", name: "Kallaheim", region: "Jarvonia", realms: ["jarvonia"], keywords: ["snowy"] },
+      { id: "frusenholm", name: "Frusenholm", region: "Jarvonia", realms: ["jarvonia"], keywords: [] },
+      { id: "beach", name: "Beach", region: "GDTE", realms: ["gdte"], keywords: [] },
+    ];
+
+    it("counts bonuses while travelling, and only then", () => {
+      const gear = gearData([item("trail_cape", "back", [efficiency(0.2, traveling)])]);
+
+      expect(picked(gear, BEST_IN_GAME, route)).toEqual(["trail_cape"]);
+      expect(picked(gear, BEST_IN_GAME)).toEqual([]);
+    });
+
+    it("counts a realm bonus when both ends of the route are in that realm", () => {
+      const gear = gearData([item("map_of_jarvonia", "tool", [efficiency(0.1, traveling, inRealm("jarvonia"))])], {
+        locations: stops,
+      });
+      const suggestion = optimizeGear(gear, BEST_IN_GAME, { ...route, locationIds: ["kallaheim", "frusenholm"] });
+
+      expect(suggestion.totals.workEfficiency).toBeCloseTo(0.1);
+      expect(suggestion.location).toMatchObject({ name: "Kallaheim to Frusenholm", region: "Jarvonia" });
+      expect(
+        optimizeGear(gear, BEST_IN_GAME, { ...route, locationIds: ["frusenholm", "kallaheim"] }).location?.name,
+      ).toBe("Frusenholm to Kallaheim");
+    });
+
+    it("skips a realm or keyword bonus that only holds at one end of the route", () => {
+      const snowy: GearCondition = {
+        type: "locationHasKeywords",
+        opposite: false,
+        requirement: { keywords: ["snowy"] },
+      };
+      const gear = gearData(
+        [
+          item("map_of_jarvonia", "tool", [efficiency(0.1, traveling, inRealm("jarvonia"))]),
+          item("medieval_sneakers", "feet", [efficiency(0.15, traveling, snowy)]),
+        ],
+        { locations: stops },
+      );
+
+      expect(picked(gear, BEST_IN_GAME, { ...route, locationIds: ["kallaheim", "beach"] })).toEqual([]);
+      expect(picked(gear, BEST_IN_GAME, { ...route, locationIds: ["kallaheim", "frusenholm"] })).toEqual([
+        "map_of_jarvonia",
+      ]);
+    });
+  });
+
   it("counts a skill-type bonus for skills of that type", () => {
     const gear = gearData([
       item("gatherer_vest", "chest", [

@@ -5,7 +5,7 @@ import type { StatTotals, StepsResult } from "./steps.js";
 export type GoalId =
   "steps" | "items" | "xp" | "chests" | "fine" | "gems" | "birdNests" | "collectibles" | "materials" | "quality";
 
-export type GoalKind = "any" | "activity" | "recipe";
+export type TargetKind = "activity" | "recipe" | "travel";
 
 export interface GoalStat {
   stat: StatType;
@@ -20,7 +20,8 @@ export interface Goal {
   // The goal's bonus from its stats, as a fraction over no gear.
   value: (stats: number[], baseXp: number) => number;
   perStep: boolean;
-  kind: GoalKind;
+  // The kinds of target the goal makes sense for.
+  kinds: ReadonlySet<TargetKind>;
   lootType: LootType | null;
 }
 
@@ -29,6 +30,12 @@ export type Score = number[];
 
 // Keeps "outputs per material" finite when refunds reach 100%.
 const MIN_MATERIAL_USE = 0.01;
+
+const EVERYTHING = new Set<TargetKind>(["activity", "recipe", "travel"]);
+const MAKING_ITEMS = new Set<TargetKind>(["activity", "recipe"]);
+const ACTIVITIES = new Set<TargetKind>(["activity"]);
+const RECIPES = new Set<TargetKind>(["recipe"]);
+const CHEST_ROLLS = new Set<TargetKind>(["activity", "travel"]);
 
 const percent = (stat: StatType): GoalStat => ({ stat, isPercent: true });
 const single = ([value]: number[]) => value ?? 0;
@@ -50,7 +57,7 @@ export const GOALS: Goal[] = [
     stats: [],
     value: single,
     perStep: true,
-    kind: "any",
+    kinds: EVERYTHING,
     lootType: null,
   },
   {
@@ -60,7 +67,7 @@ export const GOALS: Goal[] = [
     stats: [percent("doubleRewards")],
     value: single,
     perStep: true,
-    kind: "any",
+    kinds: MAKING_ITEMS,
     lootType: null,
   },
   {
@@ -70,7 +77,7 @@ export const GOALS: Goal[] = [
     stats: [percent("bonusExperience"), { stat: "bonusExperience", isPercent: false }],
     value: bonusXp,
     perStep: true,
-    kind: "any",
+    kinds: EVERYTHING,
     lootType: null,
   },
   {
@@ -81,7 +88,7 @@ export const GOALS: Goal[] = [
     stats: [percent("doubleRewards"), percent("noMaterialsConsumed")],
     value: outputsPerMaterial,
     perStep: false,
-    kind: "recipe",
+    kinds: RECIPES,
     lootType: null,
   },
   {
@@ -91,7 +98,7 @@ export const GOALS: Goal[] = [
     stats: [{ stat: "qualityOutcome", isPercent: false }],
     value: single,
     perStep: false,
-    kind: "recipe",
+    kinds: RECIPES,
     lootType: null,
   },
   {
@@ -101,7 +108,7 @@ export const GOALS: Goal[] = [
     stats: [percent("chestFind")],
     value: single,
     perStep: true,
-    kind: "activity",
+    kinds: CHEST_ROLLS,
     lootType: "chestTable",
   },
   {
@@ -111,7 +118,7 @@ export const GOALS: Goal[] = [
     stats: [percent("fineMaterialFind")],
     value: single,
     perStep: true,
-    kind: "activity",
+    kinds: ACTIVITIES,
     lootType: null,
   },
   {
@@ -121,7 +128,7 @@ export const GOALS: Goal[] = [
     stats: [percent("findGems")],
     value: single,
     perStep: true,
-    kind: "activity",
+    kinds: ACTIVITIES,
     lootType: "gem",
   },
   {
@@ -131,7 +138,7 @@ export const GOALS: Goal[] = [
     stats: [percent("findBirdNests")],
     value: single,
     perStep: true,
-    kind: "activity",
+    kinds: ACTIVITIES,
     lootType: "birdNest",
   },
   {
@@ -141,7 +148,7 @@ export const GOALS: Goal[] = [
     stats: [percent("findCollectibles")],
     value: single,
     perStep: true,
-    kind: "activity",
+    kinds: ACTIVITIES,
     lootType: "collectible",
   },
 ];

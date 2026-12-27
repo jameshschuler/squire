@@ -19,7 +19,7 @@ describe("loadGameData", () => {
     const data = await loadGameData(fakeClient().client);
 
     expect({ schema: GAME_DATA_CACHE_SCHEMA, resources: Object.keys(data).sort() }).toEqual({
-      schema: 2,
+      schema: 3,
       resources: [
         "achievements",
         "activities",
@@ -33,6 +33,7 @@ describe("loadGameData", () => {
         "pets",
         "recipes",
         "rewards",
+        "routes",
         "services",
         "shops",
         "skills",

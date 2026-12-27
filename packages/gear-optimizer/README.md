@@ -1,6 +1,6 @@
 # Gear optimizer
 
-Given a player's gear, an activity or recipe, and a ranked list of priorities ("Fastest, then Most chests"), this package picks the set of gear to wear. It also says how sure it is: either the set is proven best, or it is proven to be within some percentage of the best possible.
+Given a player's gear, an activity, recipe or route to travel, and a ranked list of priorities ("Fastest, then Most chests"), this package picks the set of gear to wear. It also says how sure it is: either the set is proven best, or it is proven to be within some percentage of the best possible.
 
 The web app runs the optimizer in a Web Worker (`apps/web/src/workers/gear-solver.worker.ts`), so a search never freezes the page. The API only builds `GearData` and serves it at `/api/gear`.
 
@@ -38,6 +38,19 @@ Two things follow from this and shape the whole search:
 
 - Work efficiency past the max does nothing. The search tracks how much is still "useful" (`usefulEfficiency` in `optimizer.ts`) and caps work efficiency there when comparing sets. Some gear has a work efficiency penalty (guidebooks, spectral tools, the camel), and a penalty can pull a set back under the max, so the cap allows for the biggest penalties a set could wear. Without that, a set at 57% could be dropped for one at 51% when the max is 51%, even though a −10% tool later makes the 57% set the faster one.
 - Double action caps at 100%, so anything past that is also ignored.
+
+### Travelling
+
+A route is split into 10 travel actions (`ROUTE_ACTIONS`), so a travel target's work is a tenth of the route's distance, with no max work efficiency. Travel is Agility, so Agility bonuses count, and so do bonuses "while travelling". Two things differ:
+
+```
+level bonus   = Agility level × 0.5%   (every level, uncapped, whatever the requirement)
+route steps   = 10 × steps   (rounded per route)
+```
+
+A trip can chain several routes (the web app picks the one with the fewest base steps). Each route rounds its own steps per action, so a travel target lists each route's work in `legs`, and `steps` is their average. The trip's total is `steps × 10 × routes`.
+
+One set is worn for the whole trip, so the optimizer treats it as one place with only the realms and location keywords every stop shares (`routeLocation` in `optimizer.ts`). A "while travelling in Jarvonia" bonus only counts when every stop is in Jarvonia.
 
 ## Scoring a set
 

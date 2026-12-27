@@ -18,6 +18,7 @@ export async function loadGameData(client: WalkScapeClient, fetchedAt = new Date
     rewards,
     pets,
     keywords,
+    routes,
   ] = await Promise.all([
     client.version(),
     client.recipes.loadAll(),
@@ -33,6 +34,7 @@ export async function loadGameData(client: WalkScapeClient, fetchedAt = new Date
     client.rewards.loadAll(),
     client.pets.loadAll(),
     client.keywords.loadAll(),
+    client.routes.loadAll(),
   ]);
 
   if (!version) {
@@ -55,6 +57,7 @@ export async function loadGameData(client: WalkScapeClient, fetchedAt = new Date
     rewards,
     pets,
     keywords,
+    routes,
     gameIds,
   };
 }

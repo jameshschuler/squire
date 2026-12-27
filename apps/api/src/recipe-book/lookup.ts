@@ -81,6 +81,7 @@ export function recipeBookIcons(book: RecipeBook): string[] {
         ...book.loot,
         ...book.gear,
         ...book.pets,
+        ...book.routes,
         ...sourceIcons,
       ]
         .map((item) => item.icon)

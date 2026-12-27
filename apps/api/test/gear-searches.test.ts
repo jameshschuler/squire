@@ -42,6 +42,7 @@ describe("POST /api/gear-searches", () => {
     ["a finished search", finished],
     ["a search that crashed", crashed],
     ["a proven search", { ...finished, proven: true, margin: null }],
+    ["a travel search", { ...finished, target: "kallaheim-to-frusenholm", kind: "travel" }],
   ])("logs %s and answers 204", async (_, body) => {
     const { post, logged } = server();
     const res = await post(body);

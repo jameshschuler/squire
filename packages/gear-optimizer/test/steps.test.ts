@@ -4,6 +4,14 @@ import { NO_STATS, stepsPerAction, type StatTotals, type WorkTarget } from "../s
 const hutJumping: WorkTarget = { skill: "agility", level: 25, workRequired: 53, maxWorkEfficiency: 1.5 };
 const fryAPerch: WorkTarget = { skill: "cooking", level: 1, workRequired: 70, maxWorkEfficiency: 1.5 };
 const rescueTeam: WorkTarget = { skill: "agility", level: 30, workRequired: 8500, maxWorkEfficiency: 1.5 };
+// Disenchanted Forest to Kallaheim: 450 base steps over 10 travel actions.
+const forestToKallaheim: WorkTarget = {
+  skill: "agility",
+  level: 1,
+  workRequired: 45,
+  maxWorkEfficiency: null,
+  traveling: true,
+};
 const stats = (totals: Partial<StatTotals>): StatTotals => ({ ...NO_STATS, ...totals });
 
 describe("stepsPerAction", () => {
@@ -22,6 +30,30 @@ describe("stepsPerAction", () => {
     ],
   ])("matches the wiki: %s", (_, target, level, totals, steps) => {
     expect(stepsPerAction(target, level, totals).steps).toBe(steps);
+  });
+
+  it.each([
+    ["Agility 30 only", 30, NO_STATS, 40],
+    ["Agility 30 with a Walking stick", 30, stats({ workEfficiency: 0.05 }), 38],
+    ["Agility 30 with Medieval sneakers", 30, stats({ workEfficiency: 0.15, stepsFlat: -5 }), 30],
+  ])("matches the wiki's travel examples: %s", (_, level, totals, steps) => {
+    expect(stepsPerAction(forestToKallaheim, level, totals).steps).toBe(steps);
+  });
+
+  it("counts every Agility level for travel, uncapped, whatever the requirement", () => {
+    expect(stepsPerAction(forestToKallaheim, 99, NO_STATS).efficiency).toBeCloseTo(1.495);
+    expect(stepsPerAction({ ...forestToKallaheim, level: 50 }, 30, NO_STATS).efficiency).toBeCloseTo(1.15);
+  });
+
+  it("rounds each route of a trip on its own and averages them", () => {
+    const trip = { ...forestToKallaheim, legs: [45, 84] };
+
+    expect(stepsPerAction(trip, 30, NO_STATS).steps).toBe((40 + 74) / 2);
+    expect(stepsPerAction(trip, 99, stats({ workEfficiency: 5, stepsFlat: -20 })).steps).toBe(10);
+  });
+
+  it("keeps the 10-step floor for travel", () => {
+    expect(stepsPerAction(forestToKallaheim, 99, stats({ workEfficiency: 5, stepsFlat: -20 })).steps).toBe(10);
   });
 
   it("counts at most 20 levels over the requirement", () => {
