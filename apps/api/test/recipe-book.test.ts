@@ -540,6 +540,45 @@ describe("findRecipesByOutput / findRecipesByMaterial", () => {
   });
 });
 
+describe("routes", () => {
+  it("lists routes by name with their distance and both stops", () => {
+    expect(book.routes.map((route) => route.id)).toEqual([
+      "bilgemont_port-to-blackspell_harbour",
+      "blackspell_harbour-to-crown_of_cinders",
+    ]);
+    expect(book.routes[0]).toEqual({
+      id: "bilgemont_port-to-blackspell_harbour",
+      name: "Bilgemont Port to Blackspell Harbour",
+      icon: "",
+      skill: { id: "agility", name: "Agility", level: null },
+      distance: 450,
+      locations: [
+        { id: "bilgemont_port", name: "Bilgemont Port", region: expect.any(String) },
+        { id: "blackspell_harbour", name: "Blackspell Harbour", region: expect.any(String) },
+      ],
+    });
+  });
+
+  it("uses the Agility skill's name and icon when the game lists it", () => {
+    const data = structuredClone(sample) as unknown as GameData;
+
+    data.skills.push({
+      ...data.skills[0]!,
+      id: "agility",
+      name: "Agility",
+      iconBig: "assets/icons/skills/agility.png",
+    });
+    const [route] = buildRecipeBook(data).routes;
+
+    expect(route).toMatchObject({ icon: "assets/icons/skills/agility.png", skill: { name: "Agility" } });
+    expect(recipeBookIcons(buildRecipeBook(data))).toContain("assets/icons/skills/agility.png");
+  });
+
+  it("skips a route to a location the game doesn't list", () => {
+    expect(book.routes.map((route) => route.id)).not.toContain("azurazera-to-lost_island");
+  });
+});
+
 describe("blueprints", () => {
   const unlocked = (data: string, opposite = false): UnlockedRequirement => ({
     type: "unlocked",
@@ -787,6 +826,7 @@ describe("recipeBookIcons", () => {
         foods: [],
         loot: [],
         gear: [],
+        routes: [],
         sources: {},
       }),
     ).toEqual([]);

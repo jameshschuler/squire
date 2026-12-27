@@ -24,6 +24,7 @@ export function fakeClient(version = "v1", extraItems: Record<string, unknown>[]
     rewards: data.rewards,
     pets: data.pets,
     keywords: data.keywords,
+    routes: data.routes,
   };
   const calls = {
     version: 0,

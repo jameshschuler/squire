@@ -170,7 +170,7 @@ describe("Gear page search log", () => {
 describe("Gear page", () => {
   it("asks what to do and suggests activities and recipes as you type", async () => {
     await renderPage();
-    fireEvent.change(await screen.findByPlaceholderText("Search activities and recipes…"), {
+    fireEvent.change(await screen.findByPlaceholderText("Search activities, recipes and travel…"), {
       target: { value: "gold" },
     });
     expect(screen.getByRole("button", { name: /Mine gold ore/ })).toBeDefined();
@@ -179,7 +179,7 @@ describe("Gear page", () => {
 
   it("uses the best gear in the game without a character, and says so", async () => {
     await renderPage();
-    fireEvent.change(await screen.findByPlaceholderText("Search activities and recipes…"), {
+    fireEvent.change(await screen.findByPlaceholderText("Search activities, recipes and travel…"), {
       target: { value: "mine" },
     });
     fireEvent.click(screen.getByRole("button", { name: /Mine gold ore/ }));
@@ -201,6 +201,58 @@ describe("Gear page", () => {
 
     expect(gear.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(copy.compareDocumentPosition(stats) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("travels between two picked locations, without asking where", async () => {
+    gear = withGear([
+      pickaxe,
+      {
+        ...miningGear("cape_of_the_trailblazer", "back", -3),
+        stats: [
+          {
+            stat: "workEfficiency",
+            value: 0.2,
+            isPercent: true,
+            conditions: [{ type: "traveling", opposite: false, requirement: {} }],
+          },
+        ],
+      },
+    ]);
+    await renderPage();
+    fireEvent.change(await screen.findByPlaceholderText("Search activities, recipes and travel…"), {
+      target: { value: "trav" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Travel/ }));
+    expect(screen.getByText("From where?")).toBeDefined();
+    fireEvent.change(screen.getByPlaceholderText("Search locations…"), { target: { value: "bilge" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Bilgemont Port/ }));
+    fireEvent.change(screen.getByPlaceholderText("Search locations…"), { target: { value: "black" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Blackspell Harbour/ }));
+    expect(screen.getByRole("button", { name: "Change answer: Blackspell Harbour" }).textContent).toMatch(
+      /450 base steps/,
+    );
+    expect(screen.queryByText("Where?")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Fastest/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Find gear" }));
+    expect(await screen.findByText("cape of the trailblazer")).toBeDefined();
+    expect(screen.getByText(/^The whole route takes [\d,]+ steps: 10 travel actions/)).toBeDefined();
+  });
+
+  it("chains routes to a place no single route reaches, and names the stops on the way", async () => {
+    await renderPage({ target: "travel", from: "bilgemont_port", to: "crown_of_cinders", goals: "steps" });
+    expect(
+      await screen.findByText(
+        /^The whole trip takes [\d,]+ steps over 2 routes, via Blackspell Harbour: 20 travel actions/,
+      ),
+    ).toBeDefined();
+    expect(screen.queryByRole("button", { name: "How the steps are worked out" })).toBeNull();
+  });
+
+  it("goes back to picking the start when the start changes", async () => {
+    await renderPage({ target: "travel", from: "bilgemont_port", to: "blackspell_harbour" });
+    fireEvent.click(await screen.findByRole("button", { name: "Change answer: Bilgemont Port" }));
+    expect(screen.getByPlaceholderText("Search locations…")).toBeDefined();
+    expect(screen.queryByText("To where?")).toBeNull();
   });
 
   it("asks where when the activity has several locations, with a best-location choice", async () => {
@@ -417,7 +469,7 @@ describe("Gear page", () => {
   it("starts over from the first question", async () => {
     await renderPage({ target: "recipe:bake_a_bagel", location: "best", goals: "steps" });
     fireEvent.click(await screen.findByRole("button", { name: "Start over" }));
-    expect(screen.getByPlaceholderText("Search activities and recipes…")).toBeDefined();
+    expect(screen.getByPlaceholderText("Search activities, recipes and travel…")).toBeDefined();
     expect(screen.queryByText("Where?")).toBeNull();
     expect(screen.queryByRole("button", { name: "Start over" })).toBeNull();
   });
@@ -433,7 +485,7 @@ describe("Gear page", () => {
   it("goes back to the question when you tap an answer", async () => {
     await renderPage({ target: "activity:mine_gold_ore", goals: "steps" });
     fireEvent.click(await screen.findByRole("button", { name: "Change answer: Mine gold ore" }));
-    expect(screen.getByPlaceholderText("Search activities and recipes…")).toBeDefined();
+    expect(screen.getByPlaceholderText("Search activities, recipes and travel…")).toBeDefined();
     expect(screen.queryByText(/steps per action/)).toBeNull();
   });
 
@@ -472,7 +524,7 @@ describe("Gear page", () => {
     expect(
       screen.getAllByRole("paragraph").filter((paragraph) => paragraph.textContent?.includes("Loading")),
     ).toHaveLength(1);
-    expect(screen.queryByPlaceholderText("Search activities and recipes…")).toBeNull();
+    expect(screen.queryByPlaceholderText("Search activities, recipes and travel…")).toBeNull();
   });
 
   it.each([

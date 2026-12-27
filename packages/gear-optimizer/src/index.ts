@@ -31,7 +31,7 @@ export {
   sameStat,
   type Goal,
   type GoalId,
-  type GoalKind,
+  type TargetKind,
   type GoalStat,
   type Margin,
   type Score,

@@ -8,7 +8,7 @@ export function GearStats({ groups, breakdown }: { groups: StatGroups; breakdown
     <section aria-label="Set stats" className="space-y-2">
       <div>
         <StatTiles title="Steps" tiles={groups.steps} />
-        <StepsBreakdown steps={breakdown} />
+        {breakdown.length > 0 && <StepsBreakdown steps={breakdown} />}
       </div>
       {groups.other.length > 0 && <StatTiles title="Other bonuses" tiles={groups.other} />}
     </section>

@@ -14,15 +14,17 @@ export function TargetAnswer({ target, onChange }: TargetAnswerProps) {
   return (
     <div className="flex justify-end">
       <div className="flex max-w-[90%] items-center gap-1 rounded-2xl border bg-background py-1 pr-1 pl-4">
-        {target.kind === "activity" ? (
+        {target.kind === "activity" && (
           <Link to="/activities/$activityId" params={{ activityId: target.id }} className={LINK}>
             {target.name}
           </Link>
-        ) : (
+        )}
+        {target.kind === "recipe" && (
           <Link to="/recipes/$recipeId" params={{ recipeId: target.id }} className={LINK}>
             {target.name}
           </Link>
         )}
+        {target.kind === "travel" && <span className="min-w-0 truncate">{target.name}</span>}
         <Button
           variant="ghost"
           size="icon-sm"

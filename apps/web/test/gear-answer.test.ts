@@ -43,6 +43,38 @@ describe("answerNotes", () => {
     ]);
   });
 
+  it("gives a route's total steps for travel", () => {
+    const route: GearTarget = {
+      ...target,
+      kind: "travel",
+      skill: { id: "agility", name: "Agility", level: null },
+      legs: [45],
+    };
+
+    expect(answerNotes(suggestion(38), route, 30)).toEqual([
+      "The whole route takes 380 steps: 10 travel actions of 38, fewer with double action.",
+    ]);
+    expect(answerNotes(suggestion(40, 0), route, 30)).toEqual([
+      "No gear helps with this.",
+      "The whole route takes 400 steps: 10 travel actions of 40, fewer with double action.",
+    ]);
+  });
+
+  it("gives a trip's total over every route, and the stops on the way", () => {
+    const stop = (name: string) => ({ id: name.toLowerCase(), name, region: "Jarvonia" });
+    const trip: GearTarget = {
+      ...target,
+      kind: "travel",
+      skill: { id: "agility", name: "Agility", level: null },
+      locations: [stop("Forest"), stop("Kallaheim"), stop("Frusenholm")],
+      legs: [45, 84],
+    };
+
+    expect(answerNotes(suggestion(57), trip, 30)).toEqual([
+      "The whole trip takes 1,140 steps over 2 routes, via Kallaheim: 20 travel actions, fewer with double action.",
+    ]);
+  });
+
   it("says when no gear helps", () => {
     expect(answerNotes(suggestion(80, 0), target, null)).toEqual(["No gear helps with this."]);
   });
@@ -91,6 +123,12 @@ describe("stepsTile", () => {
     [["chests"], false],
   ])("highlights the steps tile for goals %j: %s", (goals, highlight) => {
     expect(stepsTile(withGoals(goals)).highlight).toBe(highlight);
+  });
+
+  it("rounds a trip's average steps per action to one decimal", () => {
+    const trip = { result: { ...result, steps: 178 / 15 }, goals: ["steps"] } as unknown as GearSuggestion;
+
+    expect(stepsTile(trip).value).toBe("11.9");
   });
 
   it("shows the set's steps on their own", () => {

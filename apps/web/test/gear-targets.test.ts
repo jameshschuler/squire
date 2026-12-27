@@ -3,6 +3,7 @@ import { buildRecipeBook, type GameData, type LocationSummary } from "@squire/ap
 import {
   gearTargets,
   goalsFor,
+  asksLocation,
   locationLabel,
   optimizeTarget,
   tieBreakersFor,
@@ -10,6 +11,7 @@ import {
   searchGearTargets,
   type GearTarget,
 } from "@/lib/gear-targets";
+import { travelTargetFor } from "@/lib/travel";
 import sample from "../../../fixtures/api/gamedata-sample.json";
 
 const book = buildRecipeBook(sample as unknown as GameData);
@@ -56,6 +58,31 @@ describe("gearTargets", () => {
   });
 });
 
+describe("travel targets", () => {
+  const route = travelTargetFor(book.routes, "bilgemont_port", "blackspell_harbour")!;
+
+  it("has no location to pick, and checks bonuses at every stop, with the trip's legs", () => {
+    expect(asksLocation(route)).toBe(false);
+    expect(optimizeTarget(route, undefined)).toMatchObject({
+      traveling: true,
+      locationIds: ["bilgemont_port", "blackspell_harbour"],
+      legs: [45],
+    });
+  });
+
+  it("offers the goals that fit travel: speed, chests and XP", () => {
+    expect(goalsFor(route).map((goal) => goal.id)).toEqual(["steps", "xp", "chests"]);
+    expect(recommendedGoals(route)).toEqual(["steps", "chests", "xp"]);
+  });
+});
+
+describe("asksLocation", () => {
+  it("asks only when an activity or recipe has more than one location", () => {
+    expect(asksLocation(byKey("activity:mine_gold_ore"))).toBe(false);
+    expect(asksLocation({ ...byKey("activity:mine_gold_ore"), locations: [...book.routes[0]!.locations] })).toBe(true);
+  });
+});
+
 describe("searchGearTargets", () => {
   it("matches names by word prefix", () => {
     expect(searchGearTargets(targets, "gold").map((target) => target.key)).toEqual([
@@ -81,6 +108,7 @@ describe("optimizeTarget", () => {
       locationIds: ["crown_of_cinders"],
       needs: [{ label: "Pickaxe", keywords: ["pickaxe"], count: 1, level: null, itemId: null }],
       baseXp: 48,
+      traveling: false,
     });
   });
 

@@ -25,7 +25,7 @@ const gearSearchSchema = {
   ],
   properties: {
     target: id,
-    kind: { enum: ["activity", "recipe"] },
+    kind: { enum: ["activity", "recipe", "travel"] },
     location: { type: ["string", "null"], maxLength: 100, pattern: ID_PATTERN },
     goals: { type: "array", maxItems: 10, items: { enum: goalIds } },
     recommended: { type: "boolean" },

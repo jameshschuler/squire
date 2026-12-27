@@ -5,7 +5,7 @@ A WalkScape companion app, live at [wssquire.app](https://wssquire.app). Search 
 | Package                   | What it is                                                                                   |
 | ------------------------- | -------------------------------------------------------------------------------------------- |
 | `packages/data-client`    | Typed client for the WalkScape Data API, published as `@walkscape-community/data-api-client` |
-| `packages/gear-optimizer` | Picks the best gear set for an activity or recipe, and reads character exports               |
+| `packages/gear-optimizer` | Picks the best gear set for an activity, recipe or route, and reads character exports        |
 | `apps/api`                | Fastify server. Holds the API key, builds and caches the recipe book                         |
 | `apps/web`                | React PWA                                                                                    |
 

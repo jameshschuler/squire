@@ -8,6 +8,7 @@ import { useGearSearchLog } from "@/hooks/useGearSearchLog";
 import { useGearSuggestion } from "@/hooks/useGearSuggestion";
 import {
   BEST_LOCATION,
+  asksLocation,
   gearTargets,
   goalsFor,
   optimizeTarget,
@@ -15,14 +16,14 @@ import {
   tieBreakersFor,
 } from "@/lib/gear-targets";
 import { MAX_GOALS, parseGoals, type GearSearch } from "@/lib/gear-search";
+import { TRAVEL, travelTargetFor } from "@/lib/travel";
 import { ChatAnswer } from "./ChatAnswer";
 import { ChatMessage } from "./ChatMessage";
 import { LocationStep } from "./LocationStep";
 import { PriorityQuestion } from "./PriorityQuestion";
 import { GearResult } from "./GearResult";
 import { NoCharacterNote } from "./NoCharacterNote";
-import { TargetAnswer } from "./TargetAnswer";
-import { TargetQuestion } from "./TargetQuestion";
+import { TargetStep } from "./TargetStep";
 
 interface GearChatProps {
   book: RecipeBook;
@@ -34,8 +35,15 @@ interface GearChatProps {
 export function GearChat({ book, gear, search, onSearchChange }: GearChatProps) {
   const { character } = useCharacterContext();
   const targets = useMemo(() => gearTargets(book), [book]);
-  const target = targets.find((option) => option.key === search.target);
-  const askLocation = (target?.locations.length ?? 0) > 1;
+  const traveling = search.target === TRAVEL;
+  const target = useMemo(
+    () =>
+      traveling
+        ? travelTargetFor(book.routes, search.from, search.to)
+        : targets.find((option) => option.key === search.target),
+    [traveling, book.routes, targets, search.from, search.to, search.target],
+  );
+  const askLocation = target ? asksLocation(target) : false;
   const location =
     search.location === BEST_LOCATION || target?.locations.some((option) => option.id === search.location)
       ? search.location
@@ -71,7 +79,7 @@ export function GearChat({ book, gear, search, onSearchChange }: GearChatProps) 
 
   return (
     <div className="space-y-3">
-      {target && (
+      {(target || traveling) && (
         <div className="flex justify-end">
           <Button variant="ghost" size="sm" onClick={() => onSearchChange({})}>
             <RotateCcw />
@@ -79,23 +87,9 @@ export function GearChat({ book, gear, search, onSearchChange }: GearChatProps) 
           </Button>
         </div>
       )}
-      <ChatMessage wide={!target}>
-        <p>What do you want to do?</p>
-        {!target && (
-          <TargetQuestion
-            targets={targets}
-            onChoose={(key) => update({ target: key, location: undefined, goals: undefined })}
-          />
-        )}
-      </ChatMessage>
-      {target && (
-        <TargetAnswer
-          target={target}
-          onChange={() => update({ target: undefined, location: undefined, goals: undefined })}
-        />
-      )}
+      <TargetStep targets={targets} routes={book.routes} target={target} search={search} onChange={update} />
 
-      {target && (
+      {target && !traveling && (
         <LocationStep
           gear={gear}
           profile={profile}

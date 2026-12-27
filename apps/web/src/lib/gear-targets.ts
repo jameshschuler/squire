@@ -6,7 +6,13 @@ import {
   type RecipeBook,
   type SkillLevel,
 } from "@squire/api/recipe-book";
-import { GOALS, type Goal, type GoalId, type OptimizeTarget } from "@walkscape-community/gear-optimizer";
+import {
+  GOALS,
+  type Goal,
+  type GoalId,
+  type OptimizeTarget,
+  type TargetKind,
+} from "@walkscape-community/gear-optimizer";
 import { MAX_GOALS } from "./gear-search";
 import { matchesWords } from "./match";
 
@@ -20,15 +26,23 @@ export interface GearTarget {
   maxWorkEfficiency: number | null;
   locations: LocationSummary[];
   lootTypes: LootType[];
-  kind: "activity" | "recipe";
+  kind: TargetKind;
   makesTieredGear: boolean;
   needs: GearNeed[];
   baseXp: number;
+  // Travel only: each route's work per action on the way.
+  legs?: number[];
 }
 
 export const BEST_LOCATION = "best";
 
 const SUGGESTION_LIMIT = 8;
+
+const PREFERRED_GOALS: Record<TargetKind, GoalId[]> = {
+  activity: ["steps", "items", "chests", "xp"],
+  recipe: ["steps", "materials", "quality", "xp"],
+  travel: ["steps", "chests", "xp"],
+};
 
 // One action, then the game moves you on, so nobody wants a gear set for it (and its search is slow).
 const ONE_TRIP_ACTIVITIES = new Set(["venture_into_the_hideout"]);
@@ -82,6 +96,11 @@ export function gearTargets(book: RecipeBook): GearTarget[] {
     .sort((left, right) => left.name.localeCompare(right.name));
 }
 
+// A trip has no location to pick: its bonuses are the ones that hold along the whole way.
+export function asksLocation(target: GearTarget): boolean {
+  return target.kind !== "travel" && target.locations.length > 1;
+}
+
 export function searchGearTargets(targets: GearTarget[], query: string): GearTarget[] {
   const terms = words(query);
 
@@ -117,6 +136,8 @@ export function optimizeTarget(target: GearTarget, locationId: string | undefine
     locationIds: (pinned ? [pinned] : target.locations).map((location) => location.id),
     needs: target.needs,
     baseXp: target.baseXp,
+    traveling: target.kind === "travel",
+    legs: target.legs,
   };
 }
 
@@ -125,7 +146,7 @@ export function goalsFor(target: GearTarget): Goal[] {
 
   return GOALS.filter(
     (goal) =>
-      (goal.kind === "any" || goal.kind === target.kind) &&
+      goal.kinds.has(target.kind) &&
       (!goal.lootType || lootTypes.has(goal.lootType)) &&
       (goal.id !== "quality" || target.makesTieredGear),
   );
@@ -133,8 +154,7 @@ export function goalsFor(target: GearTarget): Goal[] {
 
 export function recommendedGoals(target: GearTarget): GoalId[] {
   const offered = new Set(goalsFor(target).map((goal) => goal.id));
-  const preferred: GoalId[] =
-    target.kind === "recipe" ? ["steps", "materials", "quality", "xp"] : ["steps", "items", "chests", "xp"];
+  const preferred = PREFERRED_GOALS[target.kind];
 
   return preferred.filter((id) => offered.has(id)).slice(0, MAX_GOALS);
 }

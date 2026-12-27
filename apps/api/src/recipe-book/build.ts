@@ -20,6 +20,7 @@ import { activityViews } from "./activities.js";
 import { chestViews } from "./chests.js";
 import { itemEffects } from "./effects.js";
 import { petPages } from "./pets.js";
+import { routeViews } from "./routes.js";
 import { getServiceKeywords, isServiceRequirement, itemsIn, meetsServiceTier, unlockedBy } from "./game-rules.js";
 import { activityItems, chestItems, lowestSkillLevels, skillLevels, sourceKey, xpRewards } from "./lookup.js";
 import { byLevel, minLevel } from "./order.js";
@@ -124,6 +125,7 @@ export function buildRecipeBook(data: GameData): RecipeBook {
     gear,
     pets: petPages(data.pets, effectNames, eggsByName),
     chests,
+    routes: routeViews(data.routes, { locations: data.locations, skills: data.skills, regions }),
     sources: itemSources(data, activities, sourcedIds, { locationsByBuilding, tables }),
   };
 }

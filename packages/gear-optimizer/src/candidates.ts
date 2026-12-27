@@ -184,7 +184,7 @@ function situationHolds({ target, skillType, location }: Situation, condition: G
     case "mainSkillType":
       return condition.requirement.type === skillType;
     case "traveling":
-      return false;
+      return target.traveling ?? false;
     case "realm":
       return location?.realms.includes(condition.requirement.realm) ?? false;
     case "locationHasKeywords": {

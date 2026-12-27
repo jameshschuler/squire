@@ -3,19 +3,24 @@ import { GameIcon } from "@/components/shared/GameIcon";
 import { SearchInput } from "@/components/shared/SearchInput";
 import { formatSkillLevel } from "@/lib/format";
 import { searchGearTargets, type GearTarget } from "@/lib/gear-targets";
+import { matchesTravel, type TravelOption } from "@/lib/travel";
 
 interface TargetQuestionProps {
   targets: GearTarget[];
+  travel: TravelOption | null;
   onChoose: (key: string) => void;
 }
 
-export function TargetQuestion({ targets, onChoose }: TargetQuestionProps) {
+export function TargetQuestion({ targets, travel, onChoose }: TargetQuestionProps) {
   const [query, setQuery] = useState("");
-  const suggestions = useMemo(() => searchGearTargets(targets, query), [targets, query]);
+  const suggestions = useMemo(
+    () => [...(travel && matchesTravel(query) ? [travel] : []), ...searchGearTargets(targets, query)],
+    [targets, travel, query],
+  );
 
   return (
     <div className="space-y-2">
-      <SearchInput value={query} placeholder="Search activities and recipes…" onChange={setQuery} />
+      <SearchInput value={query} placeholder="Search activities, recipes and travel…" onChange={setQuery} />
       {suggestions.length > 0 && (
         <ul className="divide-y rounded-md border bg-background">
           {suggestions.map((target) => (
@@ -35,9 +40,7 @@ export function TargetQuestion({ targets, onChoose }: TargetQuestionProps) {
           ))}
         </ul>
       )}
-      {query.trim() && suggestions.length === 0 && (
-        <p className="text-sm text-muted-foreground">No activity or recipe matches.</p>
-      )}
+      {query.trim() && suggestions.length === 0 && <p className="text-sm text-muted-foreground">Nothing matches.</p>}
     </div>
   );
 }

@@ -1360,5 +1360,54 @@
    "icon": "assets/icons/keywords/tools.png"
   }
  ],
+ "routes": [
+  {
+   "id": "bilgemont_port-to-blackspell_harbour",
+   "name": "Bilgemont Port to Blackspell Harbour",
+   "locations": [
+    "bilgemont_port",
+    "blackspell_harbour"
+   ],
+   "distance": 450,
+   "options": [],
+   "pathPoints": [
+    [
+     10,
+     20
+    ],
+    [
+     30,
+     40
+    ]
+   ],
+   "paths": [
+    "bilgemont_port_to_blackspell_harbour"
+   ]
+  },
+  {
+   "id": "blackspell_harbour-to-crown_of_cinders",
+   "name": "Blackspell Harbour to Crown of Cinders",
+   "locations": [
+    "blackspell_harbour",
+    "crown_of_cinders"
+   ],
+   "distance": 600,
+   "options": [],
+   "pathPoints": [],
+   "paths": []
+  },
+  {
+   "id": "azurazera-to-lost_island",
+   "name": "Azurazera to Lost Island",
+   "locations": [
+    "azurazera",
+    "lost_island"
+   ],
+   "distance": 900,
+   "options": [],
+   "pathPoints": [],
+   "paths": []
+  }
+ ],
  "gameIds": {}
 }
