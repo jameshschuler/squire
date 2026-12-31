@@ -15,12 +15,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ActivitiesRouteImport } from './routes/activities'
 import { Route as CharacterRouteImport } from './routes/character'
 import { Route as GearRouteImport } from './routes/gear'
+import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as ItemsChestsRouteImport } from './routes/_items/chests'
 import { Route as ItemsFoodRouteImport } from './routes/_items/food'
 import { Route as ItemsLootRouteImport } from './routes/_items/loot'
 import { Route as ItemsMaterialsRouteImport } from './routes/_items/materials'
 import { Route as ActivitiesActivityIdRouteImport } from './routes/activities_.$activityId'
 import { Route as ItemsItemIdRouteImport } from './routes/items.$itemId'
+import { Route as LocationsLocationIdRouteImport } from './routes/locations_.$locationId'
 import { Route as PetsPetIdRouteImport } from './routes/pets.$petId'
 import { Route as RecipesRecipeIdRouteImport } from './routes/recipes.$recipeId'
 
@@ -53,6 +55,11 @@ const GearRoute = GearRouteImport.update({
   path: '/gear',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ItemsChestsRoute = ItemsChestsRouteImport.update({
   id: '/chests',
   path: '/chests',
@@ -83,6 +90,11 @@ const ItemsItemIdRoute = ItemsItemIdRouteImport.update({
   path: '/items/$itemId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsLocationIdRoute = LocationsLocationIdRouteImport.update({
+  id: '/locations_/$locationId',
+  path: '/locations/$locationId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PetsPetIdRoute = PetsPetIdRouteImport.update({
   id: '/pets/$petId',
   path: '/pets/$petId',
@@ -100,12 +112,14 @@ export interface FileRoutesByFullPath {
   '/activities': typeof ActivitiesRoute
   '/character': typeof CharacterRoute
   '/gear': typeof GearRoute
+  '/locations': typeof LocationsRoute
   '/chests': typeof ItemsChestsRoute
   '/food': typeof ItemsFoodRoute
   '/loot': typeof ItemsLootRoute
   '/materials': typeof ItemsMaterialsRoute
   '/activities/$activityId': typeof ActivitiesActivityIdRoute
   '/items/$itemId': typeof ItemsItemIdRoute
+  '/locations/$locationId': typeof LocationsLocationIdRoute
   '/pets/$petId': typeof PetsPetIdRoute
   '/recipes/$recipeId': typeof RecipesRecipeIdRoute
 }
@@ -115,12 +129,14 @@ export interface FileRoutesByTo {
   '/activities': typeof ActivitiesRoute
   '/character': typeof CharacterRoute
   '/gear': typeof GearRoute
+  '/locations': typeof LocationsRoute
   '/chests': typeof ItemsChestsRoute
   '/food': typeof ItemsFoodRoute
   '/loot': typeof ItemsLootRoute
   '/materials': typeof ItemsMaterialsRoute
   '/activities/$activityId': typeof ActivitiesActivityIdRoute
   '/items/$itemId': typeof ItemsItemIdRoute
+  '/locations/$locationId': typeof LocationsLocationIdRoute
   '/pets/$petId': typeof PetsPetIdRoute
   '/recipes/$recipeId': typeof RecipesRecipeIdRoute
 }
@@ -132,12 +148,14 @@ export interface FileRoutesById {
   '/activities': typeof ActivitiesRoute
   '/character': typeof CharacterRoute
   '/gear': typeof GearRoute
+  '/locations': typeof LocationsRoute
   '/_items/chests': typeof ItemsChestsRoute
   '/_items/food': typeof ItemsFoodRoute
   '/_items/loot': typeof ItemsLootRoute
   '/_items/materials': typeof ItemsMaterialsRoute
   '/activities_/$activityId': typeof ActivitiesActivityIdRoute
   '/items/$itemId': typeof ItemsItemIdRoute
+  '/locations_/$locationId': typeof LocationsLocationIdRoute
   '/pets/$petId': typeof PetsPetIdRoute
   '/recipes/$recipeId': typeof RecipesRecipeIdRoute
 }
@@ -149,12 +167,14 @@ export interface FileRouteTypes {
     | '/activities'
     | '/character'
     | '/gear'
+    | '/locations'
     | '/chests'
     | '/food'
     | '/loot'
     | '/materials'
     | '/activities/$activityId'
     | '/items/$itemId'
+    | '/locations/$locationId'
     | '/pets/$petId'
     | '/recipes/$recipeId'
   fileRoutesByTo: FileRoutesByTo
@@ -164,12 +184,14 @@ export interface FileRouteTypes {
     | '/activities'
     | '/character'
     | '/gear'
+    | '/locations'
     | '/chests'
     | '/food'
     | '/loot'
     | '/materials'
     | '/activities/$activityId'
     | '/items/$itemId'
+    | '/locations/$locationId'
     | '/pets/$petId'
     | '/recipes/$recipeId'
   id:
@@ -180,12 +202,14 @@ export interface FileRouteTypes {
     | '/activities'
     | '/character'
     | '/gear'
+    | '/locations'
     | '/_items/chests'
     | '/_items/food'
     | '/_items/loot'
     | '/_items/materials'
     | '/activities_/$activityId'
     | '/items/$itemId'
+    | '/locations_/$locationId'
     | '/pets/$petId'
     | '/recipes/$recipeId'
   fileRoutesById: FileRoutesById
@@ -197,8 +221,10 @@ export interface RootRouteChildren {
   ActivitiesRoute: typeof ActivitiesRoute
   CharacterRoute: typeof CharacterRoute
   GearRoute: typeof GearRoute
+  LocationsRoute: typeof LocationsRoute
   ActivitiesActivityIdRoute: typeof ActivitiesActivityIdRoute
   ItemsItemIdRoute: typeof ItemsItemIdRoute
+  LocationsLocationIdRoute: typeof LocationsLocationIdRoute
   PetsPetIdRoute: typeof PetsPetIdRoute
   RecipesRecipeIdRoute: typeof RecipesRecipeIdRoute
 }
@@ -247,6 +273,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GearRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_items/chests': {
       id: '/_items/chests'
       path: '/chests'
@@ -289,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ItemsItemIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations_/$locationId': {
+      id: '/locations_/$locationId'
+      path: '/locations/$locationId'
+      fullPath: '/locations/$locationId'
+      preLoaderRoute: typeof LocationsLocationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pets/$petId': {
       id: '/pets/$petId'
       path: '/pets/$petId'
@@ -329,8 +369,10 @@ const rootRouteChildren: RootRouteChildren = {
   ActivitiesRoute: ActivitiesRoute,
   CharacterRoute: CharacterRoute,
   GearRoute: GearRoute,
+  LocationsRoute: LocationsRoute,
   ActivitiesActivityIdRoute: ActivitiesActivityIdRoute,
   ItemsItemIdRoute: ItemsItemIdRoute,
+  LocationsLocationIdRoute: LocationsLocationIdRoute,
   PetsPetIdRoute: PetsPetIdRoute,
   RecipesRecipeIdRoute: RecipesRecipeIdRoute,
 }
