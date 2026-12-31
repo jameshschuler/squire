@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.7
+
+Types regenerated from the API's latest spec.
+
+- `client.jobBoards.search({ faction })` filters job boards by faction.
+- Every requirement can have an `anyOfGroup` number. Requirements in the same list with the same number are alternatives: only one of them has to be met. The ones without it must all be met.
+- A new activity, `peat_cutting`, and a new location, `sunless_swamp`, in the search filters.
+
 ## 0.0.6
 
 Types regenerated from the API's latest spec.
