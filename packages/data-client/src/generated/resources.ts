@@ -36,6 +36,7 @@ export const SEARCHABLE_RESOURCES = [
   "cooldowns",
   "factions",
   "items",
+  "job_boards",
   "keywords",
   "locations",
   "loot_tables",
@@ -313,6 +314,16 @@ export const SEARCH_VALUES = {
       "blueprint"
     ]
   },
+  "job_boards": {
+    "faction": [
+      "jarvonia",
+      "syrenthia",
+      "trellin",
+      "erdwise",
+      "halfling_rebels",
+      "herberts_guiding_grounds"
+    ]
+  },
   "keywords": {
     "types": [
       "consumable",
@@ -473,7 +484,8 @@ export const SEARCH_VALUES = {
       "ectoplasm_slime_hunting",
       "twophointoh_hunt",
       "cut_mahogany_trees",
-      "controlled_burning"
+      "controlled_burning",
+      "peat_cutting"
     ],
     "serviceList": [
       "alight_kitchen",
@@ -661,7 +673,8 @@ export const SEARCH_VALUES = {
       "cactus_canyon",
       "blackwater_lake",
       "summers_reach",
-      "stone_slingers_camp"
+      "stone_slingers_camp",
+      "sunless_swamp"
     ]
   },
   "services": {
