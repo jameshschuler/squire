@@ -18,7 +18,7 @@ export {
 } from "@walkscape-community/gear-optimizer";
 
 // Bump whenever the RecipeBook shape changes, so cached copies on devices refresh.
-export const RECIPE_BOOK_SCHEMA = 43;
+export const RECIPE_BOOK_SCHEMA = 45;
 
 export interface ValueRange {
   min: number;
@@ -218,6 +218,24 @@ export interface PetPage {
   levels: PetLevelView[];
 }
 
+// A crafting service at a location, with the bonus it gives while crafting there.
+export interface LocationService {
+  id: string;
+  name: string;
+  icon: string;
+  tier: ServiceTier;
+  effects: EffectLine[];
+}
+
+export type ActivitySummary = Pick<ActivityView, "id" | "name" | "icon" | "skills">;
+
+export interface LocationPage extends LocationSummary {
+  icon: string;
+  keywords: string[];
+  activities: ActivitySummary[];
+  services: LocationService[];
+}
+
 export interface RouteView {
   id: string;
   name: string;
@@ -240,5 +258,6 @@ export interface RecipeBook {
   pets: PetPage[];
   chests: ChestView[];
   routes: RouteView[];
+  locations: LocationPage[];
   sources: Record<string, ItemSource[]>;
 }

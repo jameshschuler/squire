@@ -540,6 +540,61 @@ describe("findRecipesByOutput / findRecipesByMaterial", () => {
   });
 });
 
+describe("locations", () => {
+  const template = sample.pets[0]!.levels[1]!.attributes[0]!;
+  const location = (from: RecipeBook, id: string) => from.locations.find((entry) => entry.id === id)!;
+
+  function withKitchenBonus(): RecipeBook {
+    const data = structuredClone(sample) as unknown as GameData;
+    const kitchen = data.services.find((service) => service.id === "alight_kitchen_basic")!;
+
+    kitchen.attributes = [
+      {
+        ...template,
+        statText: "Bonus experience",
+        requirements: [{ type: "mainSkill", name: "", opposite: false, requirement: { skill: "cooking" } }],
+        stats: [{ ...template.stats[0]!, value: 0.1 }],
+      },
+    ] as never;
+
+    return buildRecipeBook(data);
+  }
+
+  it("lists every location A–Z with its region, keywords and the activities done there", () => {
+    expect(book.locations.map((entry) => entry.id)).toEqual([
+      "azurazera",
+      "bilgemont_port",
+      "blackspell_harbour",
+      "crown_of_cinders",
+    ]);
+    expect(location(book, "crown_of_cinders")).toMatchObject({
+      name: "Crown of Cinders",
+      keywords: ["Desert"],
+      activities: [{ id: "mine_gold_ore", name: expect.any(String), skills: expect.any(Array) }],
+      services: [],
+    });
+  });
+
+  it("lists the crafting services there that give a bonus, with the bonus", () => {
+    expect(location(withKitchenBonus(), "azurazera").services).toEqual([
+      {
+        id: "alight_kitchen_basic",
+        name: "Alight Kitchen (Basic)",
+        icon: "assets/icons/services/kitchen.png",
+        tier: "basic",
+        effects: [{ condition: "While doing Cooking", stat: "Bonus experience", normal: "+10%", fine: null }],
+      },
+    ]);
+  });
+
+  it("leaves out services without a bonus and services the game data doesn't list", () => {
+    const withBonus = withKitchenBonus();
+
+    expect(location(withBonus, "bilgemont_port").services).toEqual([]);
+    expect(location(withBonus, "blackspell_harbour").services).toEqual([]);
+  });
+});
+
 describe("routes", () => {
   it("lists routes by name with their distance and both stops", () => {
     expect(book.routes.map((route) => route.id)).toEqual([
@@ -774,7 +829,7 @@ describe("pets", () => {
 });
 
 describe("recipeBookIcons", () => {
-  it("lists every recipe, material, output, activity, drop, source and pet icon once", () => {
+  it("lists every recipe, material, output, activity, drop, source, pet and location icon once", () => {
     const icons = recipeBookIcons(book);
     const expected = [
       ...recipes.flatMap((recipe) => [
@@ -790,6 +845,7 @@ describe("recipeBookIcons", () => {
         .flat()
         .map((source) => source.icon),
       ...book.pets.map((pet) => pet.icon),
+      ...book.locations.map((location) => location.icon),
     ];
 
     expect(new Set(icons)).toEqual(new Set(expected.filter(Boolean)));
@@ -827,6 +883,7 @@ describe("recipeBookIcons", () => {
         loot: [],
         gear: [],
         routes: [],
+        locations: [],
         sources: {},
       }),
     ).toEqual([]);

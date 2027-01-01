@@ -9,14 +9,21 @@ export const ITEM_PAGES = [
 
 export type ItemPage = (typeof ITEM_PAGES)[number]["path"];
 
+export const ACTIVITY_PAGES = [
+  { path: "/activities", label: "Activities" },
+  { path: "/locations", label: "Locations" },
+] as const;
+
+export type ActivityPage = (typeof ACTIVITY_PAGES)[number]["path"];
+
 export type Tab = "recipes" | "items" | "activities" | "gear";
 
-export type ListPage = "/" | ItemPage | "/activities" | "/gear";
+export type ListPage = "/" | ItemPage | ActivityPage | "/gear";
 
 const LIST_PAGE_TABS = new Map<string, Tab>([
   ["/", "recipes"],
   ...ITEM_PAGES.map(({ path }) => [path, "items"] as const),
-  ["/activities", "activities"],
+  ...ACTIVITY_PAGES.map(({ path }) => [path, "activities"] as const),
   ["/gear", "gear"],
 ]);
 
@@ -39,7 +46,7 @@ export function activeTab(pathname: string, previousTab: Tab): Tab | undefined {
     return "items";
   }
 
-  if (isAt(pathname, "/activities")) {
+  if (ACTIVITY_PAGES.some(({ path }) => isAt(pathname, path))) {
     return "activities";
   }
 

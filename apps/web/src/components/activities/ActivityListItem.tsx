@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import type { ActivityView } from "@squire/api/recipe-book";
+import type { ActivitySummary } from "@squire/api/recipe-book";
 import { GameIcon } from "@/components/shared/GameIcon";
 import { formatSkillLevels } from "@/lib/format";
 
-export function ActivityListItem({ activity }: { activity: ActivityView }) {
+export function ActivityListItem({ activity }: { activity: ActivitySummary }) {
   return (
     <li>
       <Link

@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import type { RecipeService } from "@squire/api/recipe-book";
 import { ServiceLocations } from "@/components/recipes/ServiceLocations";
+import { renderWithRouter } from "./render-with-router";
 
 afterEach(cleanup);
 
@@ -12,8 +13,8 @@ const service = (locations: RecipeService["locations"]): RecipeService => ({
 });
 
 describe("ServiceLocations", () => {
-  it("marks locations that only have a higher tier", () => {
-    render(
+  it("marks locations that only have a higher tier", async () => {
+    await renderWithRouter(
       <ServiceLocations
         service={service([
           { id: "town", name: "Town", region: "Jarvonia", tier: "basic" },
@@ -25,10 +26,11 @@ describe("ServiceLocations", () => {
 
     expect(row("City").textContent).toBe("City (Syrenthia)advanced");
     expect(row("Town").textContent).toBe("Town (Jarvonia)");
+    expect(within(row("City")).getByRole("link").textContent).toBe("City (Syrenthia)");
   });
 
-  it("lists locations by region, then by name, with the region in brackets", () => {
-    render(
+  it("lists locations by region, then by name, with the region in brackets, linking to each", async () => {
+    await renderWithRouter(
       <ServiceLocations
         service={service([
           { id: "frusenholm", name: "Frusenholm", region: "Jarvonia", tier: "basic" },
@@ -42,6 +44,7 @@ describe("ServiceLocations", () => {
       "Centaham (Jarvonia)",
       "Frusenholm (Jarvonia)",
     ]);
+    expect(screen.getByRole("link", { name: /Salsfirth/ }).getAttribute("href")).toBe("/locations/salsfirth");
   });
 
   it("says when no location has the service", () => {

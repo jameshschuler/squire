@@ -19,6 +19,7 @@ import type {
 import { activityViews } from "./activities.js";
 import { chestViews } from "./chests.js";
 import { itemEffects } from "./effects.js";
+import { locationPages } from "./locations.js";
 import { petPages } from "./pets.js";
 import { routeViews } from "./routes.js";
 import { getServiceKeywords, isServiceRequirement, itemsIn, meetsServiceTier, unlockedBy } from "./game-rules.js";
@@ -126,6 +127,7 @@ export function buildRecipeBook(data: GameData): RecipeBook {
     pets: petPages(data.pets, effectNames, eggsByName),
     chests,
     routes: routeViews(data.routes, { locations: data.locations, skills: data.skills, regions }),
+    locations: locationPages(data, { regions, names: effectNames, activities }),
     sources: itemSources(data, activities, sourcedIds, { locationsByBuilding, tables }),
   };
 }

@@ -104,9 +104,12 @@ describe("ActivityDetail", () => {
     expect(screen.queryByRole("heading", { name: "Uses" })).toBeNull();
   });
 
-  it("shows where to do it", async () => {
+  it("shows where to do it, linking to each location", async () => {
     await renderActivity(goldOre);
     expect(screen.getByText("Crown of Cinders").textContent).toBe("Crown of Cinders (Wrentmark)");
+    expect(screen.getByRole("link", { name: /Crown of Cinders/ }).getAttribute("href")).toBe(
+      "/locations/crown_of_cinders",
+    );
   });
 
   it("says when there's no known location", async () => {

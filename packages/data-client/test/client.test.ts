@@ -202,9 +202,10 @@ describe("createClient", () => {
       string,
       Record<string, unknown>
     >;
-    const unsearchable = ["globalVariables", "jobBoards", "pets", "pfpOptionGroups", "routePaths", "terrainModifiers"];
+    const unsearchable = ["globalVariables", "pets", "pfpOptionGroups", "routePaths", "terrainModifiers"];
     const namespaces = [
-      ...["abilities", "achievements", "activities", "buildings", "cooldowns", "factions", "items", "keywords"],
+      ...["abilities", "achievements", "activities", "buildings", "cooldowns", "factions", "items", "jobBoards"],
+      ...["keywords"],
       ...["locations", "lootTables", "pfpOptions", "recipes", "rewards", "routes", "services", "shops", "skills"],
       ...["stats", "titles", ...unsearchable],
     ];

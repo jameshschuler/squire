@@ -15,6 +15,7 @@ const book: RecipeBook = {
   pets: [],
   chests: [],
   routes: [],
+  locations: [],
   recipes: [
     {
       id: "r",

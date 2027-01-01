@@ -1668,13 +1668,15 @@ export interface paths {
         };
         /**
          * Search job boards
-         * @description Search items by queryable fields. Use query parameters to filter. Add `detailed=true` for full item data. No queryable fields available for this resource.
+         * @description Search items by queryable fields. Use query parameters to filter. Add `detailed=true` for full item data. Available fields: faction.
          */
         get: {
             parameters: {
                 query?: {
                     /** @description If true, returns full item data instead of minimal fields */
                     detailed?: "true" | "false";
+                    /** @description Filter by faction */
+                    faction?: "jarvonia" | "syrenthia" | "trellin" | "erdwise" | "halfling_rebels" | "herberts_guiding_grounds";
                 };
                 header?: never;
                 path?: never;
@@ -2076,7 +2078,7 @@ export interface paths {
                     /** @description Filter by faction */
                     faction?: "jarvonia" | "grand_duchy_of_trellin_erdwise" | "syrenthia" | "empire_of_wallisia" | "wrentmark";
                     /** @description Filter by activityList */
-                    activityList?: "cut_pine_trees" | "cut_birch_trees" | "forest_foraging" | "lake_fishing" | "soup_kitchen_volunteering" | "cleaning_the_holy_fountain" | "bird_feeding" | "litter_looting" | "flame_stoking" | "vegetable_chopping" | "ice_sculpting" | "apprentice_for_loif" | "jarvonia_skydisc_course" | "wood_carving" | "tinkering" | "sea_fishing_rod" | "horseshoe_making" | "brig_repair" | "small_sail_repair" | "firewood_making" | "hut_jumping" | "branch_trimming" | "mine_coal" | "mine_tarsilium_ore" | "cliff_foraging" | "stone_quarrying" | "wolf_hunting" | "cut_spruce_trees" | "cut_oak_trees" | "bear_hunting" | "squirrel_hunting" | "plains_foraging" | "classic_skiing" | "rabbit_tracking" | "gold_panning" | "mine_copper_ore" | "mine_tin_ore" | "mine_iron_ore" | "mountain_climbing" | "skate_skiing" | "cut_teak_trees" | "seashell_searching" | "surface_swimming" | "crab_tracking" | "venture_into_the_woods" | "thicket_clearing" | "house_jumping" | "guard_duty" | "gdte_skydisc_course" | "wine_grape_stomping" | "trellin_dumpster_diving" | "venture_into_the_bog" | "erdwise_dumpster_diving" | "hull_repair" | "antique_market_assessor" | "venture_into_the_hideout" | "large_sail_repair" | "magnet_fishing" | "kayaking" | "lizard_hunting" | "cut_maple_trees" | "cut_mangrove_trees" | "deer_hunting" | "bodysurfing" | "cut_willow_trees" | "butterfly_catching" | "sea_fishing_net" | "sandcastle_building" | "glacier_foraging" | "treasure_hunt" | "search_team" | "rescue_team" | "ridge_scrambling" | "mine_farganite_ore" | "spelunking" | "spring_cave_foraging" | "sea_fishing_cage" | "spring_bat_tracking" | "wreck_diving" | "sea_fishing_spear" | "emergency_swim_escape" | "merfolk_dancing" | "kelp_foraging" | "coral_cutting" | "drift_net_hunting" | "cave_diving" | "mine_volcanic_rock" | "mine_tarsilium_ore_underwater" | "explore_underwater_cave" | "fossil_mining" | "predator_fishing_spear" | "merfolk_farm_foraging" | "underwater_swimming" | "underwater_basket_weaving" | "sledding" | "emergency_darkness_escape_swamp" | "bog_fishing_net" | "summer_cave_foraging" | "swamp_foraging" | "run_for_your_life" | "alligator_hunting" | "emergency_swim_escape_swamp" | "bog_fishing_spear" | "explore_bog_bottom" | "underwater_aqueduct_construction" | "underwater_aqueduct_digging" | "cut_bamboo" | "bird_watching" | "halfmaw_tracking" | "surface_copper_mining" | "surface_tin_mining" | "surface_salt_mining" | "flooded_field_scavenging" | "flooded_river_fishing_rod" | "box_trapping" | "cut_yew_trees" | "unicorn_hunting" | "dragonfly_catching" | "isthmus_sea_fishing_net" | "shoreline_scramble" | "emergency_desert_escape" | "adobe_jumping" | "mine_silver_ore" | "mine_gold_ore" | "mine_crystal_coal" | "mine_adamant_ore" | "mine_violite_ore" | "cut_ectoplasm_trees" | "mine_ectoplasm_rocks" | "ectoplasm_fishing" | "graveyard_foraging" | "ghost_tag" | "repair_the_bank" | "ectoplasm_slime_hunting" | "twophointoh_hunt" | "cut_mahogany_trees" | "controlled_burning";
+                    activityList?: "cut_pine_trees" | "cut_birch_trees" | "forest_foraging" | "lake_fishing" | "soup_kitchen_volunteering" | "cleaning_the_holy_fountain" | "bird_feeding" | "litter_looting" | "flame_stoking" | "vegetable_chopping" | "ice_sculpting" | "apprentice_for_loif" | "jarvonia_skydisc_course" | "wood_carving" | "tinkering" | "sea_fishing_rod" | "horseshoe_making" | "brig_repair" | "small_sail_repair" | "firewood_making" | "hut_jumping" | "branch_trimming" | "mine_coal" | "mine_tarsilium_ore" | "cliff_foraging" | "stone_quarrying" | "wolf_hunting" | "cut_spruce_trees" | "cut_oak_trees" | "bear_hunting" | "squirrel_hunting" | "plains_foraging" | "classic_skiing" | "rabbit_tracking" | "gold_panning" | "mine_copper_ore" | "mine_tin_ore" | "mine_iron_ore" | "mountain_climbing" | "skate_skiing" | "cut_teak_trees" | "seashell_searching" | "surface_swimming" | "crab_tracking" | "venture_into_the_woods" | "thicket_clearing" | "house_jumping" | "guard_duty" | "gdte_skydisc_course" | "wine_grape_stomping" | "trellin_dumpster_diving" | "venture_into_the_bog" | "erdwise_dumpster_diving" | "hull_repair" | "antique_market_assessor" | "venture_into_the_hideout" | "large_sail_repair" | "magnet_fishing" | "kayaking" | "lizard_hunting" | "cut_maple_trees" | "cut_mangrove_trees" | "deer_hunting" | "bodysurfing" | "cut_willow_trees" | "butterfly_catching" | "sea_fishing_net" | "sandcastle_building" | "glacier_foraging" | "treasure_hunt" | "search_team" | "rescue_team" | "ridge_scrambling" | "mine_farganite_ore" | "spelunking" | "spring_cave_foraging" | "sea_fishing_cage" | "spring_bat_tracking" | "wreck_diving" | "sea_fishing_spear" | "emergency_swim_escape" | "merfolk_dancing" | "kelp_foraging" | "coral_cutting" | "drift_net_hunting" | "cave_diving" | "mine_volcanic_rock" | "mine_tarsilium_ore_underwater" | "explore_underwater_cave" | "fossil_mining" | "predator_fishing_spear" | "merfolk_farm_foraging" | "underwater_swimming" | "underwater_basket_weaving" | "sledding" | "emergency_darkness_escape_swamp" | "bog_fishing_net" | "summer_cave_foraging" | "swamp_foraging" | "run_for_your_life" | "alligator_hunting" | "emergency_swim_escape_swamp" | "bog_fishing_spear" | "explore_bog_bottom" | "underwater_aqueduct_construction" | "underwater_aqueduct_digging" | "cut_bamboo" | "bird_watching" | "halfmaw_tracking" | "surface_copper_mining" | "surface_tin_mining" | "surface_salt_mining" | "flooded_field_scavenging" | "flooded_river_fishing_rod" | "box_trapping" | "cut_yew_trees" | "unicorn_hunting" | "dragonfly_catching" | "isthmus_sea_fishing_net" | "shoreline_scramble" | "emergency_desert_escape" | "adobe_jumping" | "mine_silver_ore" | "mine_gold_ore" | "mine_crystal_coal" | "mine_adamant_ore" | "mine_violite_ore" | "cut_ectoplasm_trees" | "mine_ectoplasm_rocks" | "ectoplasm_fishing" | "graveyard_foraging" | "ghost_tag" | "repair_the_bank" | "ectoplasm_slime_hunting" | "twophointoh_hunt" | "cut_mahogany_trees" | "controlled_burning" | "peat_cutting";
                     /** @description Filter by serviceList */
                     serviceList?: "alight_kitchen" | "wardrobe" | "basic_loom" | "basic_forge" | "basic_kitchen" | "basic_sawmill" | "basic_workshop" | "sawmill_of_barbantok" | "basic_trinketry_bench" | "eberhart_mansion_kitchen" | "mysterious_merchant" | "erdwiss_trinketry_factory" | "frozen_forge" | "ruined_trinketry_bench" | "tidal_workshop" | "underwater_kitchen" | "underwater_forge" | "underwater_sawmill" | "underwater_loom" | "saw_in_half_mill" | "heatstroke_metalworks" | "granular_faceting_facility" | "marked_textiles" | "cursed_sawmill" | "cursed_forge" | "cursed_kitchen" | "cursed_workshop" | "cursed_loom";
                     /** @description Filter by buildingList */
@@ -3480,7 +3482,7 @@ export interface paths {
                     /** @description If true, returns full item data instead of minimal fields */
                     detailed?: "true" | "false";
                     /** @description Filter by locations */
-                    locations?: "disenchanted_forest" | "kallaheim" | "beach_of_woes" | "frusenholm" | "norsack_plains" | "frostbite_mountain" | "centaham" | "casbrant_fields" | "barbantok" | "nomad_woods" | "port_skildar" | "fort_of_permafrost" | "coldington" | "azurazera" | "noiseless_pass" | "mangrove_forest" | "granfiddich" | "salsfirth" | "farsand_coast" | "everhaven" | "bilgemont_port" | "blackspell_harbour" | "red_coast" | "old_arena_ruins" | "warrenfield" | "winter_waves_glacier" | "horn_of_respite" | "sanguine_hills" | "black_eye_peak" | "winters_end" | "casbrants_grave" | "vastalume" | "kelp_forest" | "darktide_trench" | "elaras_lagoon" | "granfiddich_shores" | "underwater_cave" | "nurturing_nook_springs" | "bog_top" | "bog_bottom" | "witched_woods" | "halfling_campgrounds" | "halfmaw_hideout" | "pit_of_pittance" | "tendon_wet_fields" | "stalking_yew_woods" | "blackwater_fields" | "blackrane" | "kildome_cross" | "myriadian_arc" | "crown_of_cinders" | "wraithwater" | "cactus_canyon" | "blackwater_lake" | "summers_reach" | "stone_slingers_camp";
+                    locations?: "disenchanted_forest" | "kallaheim" | "beach_of_woes" | "frusenholm" | "norsack_plains" | "frostbite_mountain" | "centaham" | "casbrant_fields" | "barbantok" | "nomad_woods" | "port_skildar" | "fort_of_permafrost" | "coldington" | "azurazera" | "noiseless_pass" | "mangrove_forest" | "granfiddich" | "salsfirth" | "farsand_coast" | "everhaven" | "bilgemont_port" | "blackspell_harbour" | "red_coast" | "old_arena_ruins" | "warrenfield" | "winter_waves_glacier" | "horn_of_respite" | "sanguine_hills" | "black_eye_peak" | "winters_end" | "casbrants_grave" | "vastalume" | "kelp_forest" | "darktide_trench" | "elaras_lagoon" | "granfiddich_shores" | "underwater_cave" | "nurturing_nook_springs" | "bog_top" | "bog_bottom" | "witched_woods" | "halfling_campgrounds" | "halfmaw_hideout" | "pit_of_pittance" | "tendon_wet_fields" | "stalking_yew_woods" | "blackwater_fields" | "blackrane" | "kildome_cross" | "myriadian_arc" | "crown_of_cinders" | "wraithwater" | "cactus_canyon" | "blackwater_lake" | "summers_reach" | "stone_slingers_camp" | "sunless_swamp";
                 };
                 header?: never;
                 path?: never;
@@ -5550,6 +5552,8 @@ export interface components {
         MainSkillRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5562,6 +5566,8 @@ export interface components {
         MainSkillTypeRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5574,6 +5580,8 @@ export interface components {
         LocationHasKeywordsRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5586,6 +5594,8 @@ export interface components {
         AchievementPointRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5599,6 +5609,8 @@ export interface components {
         DistinctKeywordItemsEquippedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5612,6 +5624,8 @@ export interface components {
         DistinctKeywordItemInInventoryRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5625,6 +5639,8 @@ export interface components {
         HistoryDataRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5646,6 +5662,8 @@ export interface components {
         RealmRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5658,6 +5676,8 @@ export interface components {
         TravelingRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5668,6 +5688,8 @@ export interface components {
         ServiceRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5682,6 +5704,8 @@ export interface components {
         GameDataRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5695,6 +5719,8 @@ export interface components {
         CharacterLevelRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5707,6 +5733,8 @@ export interface components {
         SkillLevelRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5720,6 +5748,8 @@ export interface components {
         SkillTypeLevelRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5733,6 +5763,8 @@ export interface components {
         ActivityTypeRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5747,6 +5779,8 @@ export interface components {
         TotalSkillLevelRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5759,6 +5793,8 @@ export interface components {
         TotalSkillLevelUpsRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5771,6 +5807,8 @@ export interface components {
         InputKeywordWithLevelRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5784,6 +5822,8 @@ export interface components {
         ItemAnywhereRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5796,6 +5836,8 @@ export interface components {
         ItemAnywhereWithYouRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5808,6 +5850,8 @@ export interface components {
         KeywordEquippedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5820,6 +5864,8 @@ export interface components {
         KeywordWithLevelEquippedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5834,6 +5880,8 @@ export interface components {
         ItemEquippedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5846,6 +5894,8 @@ export interface components {
         AbilityAvailableRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5859,6 +5909,8 @@ export interface components {
         HaveCoinsRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5871,6 +5923,8 @@ export interface components {
         CollectiblesOwnedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5883,6 +5937,8 @@ export interface components {
         ExploreRealmRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5895,6 +5951,8 @@ export interface components {
         TotalWealthRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5907,6 +5965,8 @@ export interface components {
         ClosedBetaTesterRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5917,6 +5977,8 @@ export interface components {
         HighestSupporterTierRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5929,6 +5991,8 @@ export interface components {
         IronfootRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5939,6 +6003,8 @@ export interface components {
         ItemsGainedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5955,6 +6021,8 @@ export interface components {
         SupporterLifetimeMonthsRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5967,6 +6035,8 @@ export interface components {
         SupporterLifetimeValueRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5979,6 +6049,8 @@ export interface components {
         SupporterTierRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -5991,6 +6063,8 @@ export interface components {
         TotalStepsRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6003,6 +6077,8 @@ export interface components {
         UnlockedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6015,6 +6091,8 @@ export interface components {
         CraftingTypeRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6027,6 +6105,8 @@ export interface components {
         EarnedWealthRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6039,6 +6119,8 @@ export interface components {
         GearSlotEquippedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6052,6 +6134,8 @@ export interface components {
         HaveItemStackRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6066,6 +6150,8 @@ export interface components {
         ItemQualityEquippedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6080,6 +6166,8 @@ export interface components {
         ItemsWithKeywordCraftedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6093,6 +6181,8 @@ export interface components {
         MinimumSkillLevelRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6105,6 +6195,8 @@ export interface components {
         OverencumberedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6115,6 +6207,8 @@ export interface components {
         PetAmountRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6134,6 +6228,8 @@ export interface components {
         PetsHatchedRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6146,6 +6242,8 @@ export interface components {
         StacksInBankRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6158,6 +6256,8 @@ export interface components {
         WorkEfficiencyAtRequirement: {
             name?: string | null;
             opposite: boolean;
+            /** @description Requirements in the same list with the same number are alternatives: only one of them has to be met. Requirements without it must all be met */
+            anyOfGroup?: number;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6579,7 +6679,10 @@ export interface components {
              * @enum {string}
              */
             type: "outpost" | "temple" | "fishingStore" | "generalStore" | "activityShop" | "marketStall" | "bank" | "tavern" | "house" | "castle" | "animalShelter" | "barber" | "clothingShop";
+            /** @description List of requirements for the building to be visible */
+            visibilityRequirements?: components["schemas"]["BuildingsVisibilityRequirement"][] | null;
         };
+        BuildingsVisibilityRequirement: components["schemas"]["AchievementPointRequirement"] | components["schemas"]["HistoryDataRequirement"];
         CooldownListItem: components["schemas"]["Cooldown"] & Record<string, unknown>;
         CooldownDetail: components["schemas"]["CooldownListItem"] & Record<string, unknown>;
         FactionListItem: {
@@ -7206,7 +7309,55 @@ export interface components {
             /** @description The name of the job board */
             name: string;
         };
-        JobBoardsDetail: components["schemas"]["JobBoardsListItem"] & Record<string, unknown>;
+        JobBoardsDetail: components["schemas"]["JobBoardsListItem"] & {
+            /** @description Name-based id of the faction that the board belongs to */
+            faction: string;
+            difficulties: components["schemas"]["JobBoardDifficulty"][];
+            /** @description Everything the board can ask for */
+            goals: components["schemas"]["JobBoardGoal"][];
+        };
+        JobBoardDifficulty: {
+            /**
+             * @description Difficulty id, the same as difficulty in /jobs
+             * @example easy
+             */
+            id: string | null;
+            /** @description Level of the board's faction that unlocks this difficulty. See level in /rewards */
+            requiredLevel: number;
+            /** @description Base value of a job. The budget of a job is targetValue + guaranteedValue, and + bonusValue for a bonus job */
+            targetValue: number;
+            /** @description Value of the reputation reward that every job has */
+            guaranteedValue: number;
+            /** @description Extra value of a bonus job */
+            bonusValue: number;
+            /** @description Jobs of this difficulty per week, bonus jobs included */
+            jobsPerWeek: number;
+            /** @description How many of the jobs are bonus jobs */
+            bonusJobsPerWeek: number;
+            /** @description Item quality to its relative chance, for goals with a crafted item */
+            qualityChances: {
+                [key: string]: number;
+            };
+        };
+        /** @description An item the board can ask for. A board can have two goals with the same item */
+        JobBoardGoal: {
+            /** @description Name-based item id */
+            item: string;
+            /** @description Value of one item. The amount a job asks for is about budget / (value x multiplier), and at least 1. The multiplier is 1, or comes from qualityValueMultipliers or fineValueMultiplier */
+            value: number;
+            /** @description Relative chance of this goal among the goals of the board */
+            weight: number;
+            /** @description Difficulties that can have this goal */
+            difficulties: (string | null)[];
+            /** @description Item quality to its value multiplier, for crafted items. Null for other items */
+            qualityValueMultipliers: {
+                [key: string]: number;
+            } | null;
+            /** @description Chance from 0 to 1 that the job asks for the fine version. 0 if it never does, 1 if it always does */
+            fineChance: number;
+            /** @description Value multiplier of the fine version. Null if fineChance is 0 */
+            fineValueMultiplier: number | null;
+        };
         KeywordListItem: {
             id: string;
             name: string;
@@ -7294,7 +7445,10 @@ export interface components {
              *     ]
              */
             locationPosition?: number[];
+            /** @description List of requirements for the location to be visible */
+            visibilityRequirements?: components["schemas"]["LocationsVisibilityRequirement"][] | null;
         };
+        LocationsVisibilityRequirement: components["schemas"]["DistinctKeywordItemsEquippedRequirement"] | components["schemas"]["GameDataRequirement"] | components["schemas"]["ItemAnywhereRequirement"];
         LootTableListItem: {
             /** @description Unique identifier for the loot table */
             id: string;
@@ -7569,6 +7723,12 @@ export interface components {
             type: "factionReputation" | "achievementPoints";
             /** @description List of items granted by this reward */
             rewardItems: components["schemas"]["ItemReward"][];
+            /** @description Name-based faction id. Only on rewards with the type factionReputation */
+            faction?: string;
+            /** @description Faction level that gives this reward, starting from 1. Only on rewards with the type factionReputation */
+            level?: number;
+            /** @description Faction reputation that the level needs. Only on rewards with the type factionReputation */
+            requiredReputation?: number;
         };
         RewardDetail: components["schemas"]["RewardListItem"] & Record<string, unknown>;
         RouteListItem: {
@@ -7588,9 +7748,7 @@ export interface components {
                 /** @description Terrain modifiers applied to the route */
                 terrainModifiers: string[];
             }[];
-            /** @description List of [longitude, latitude]/[x, y] pairs representing the route's path */
-            pathPoints?: number[][];
-            /** @description IDs of the route paths associated with this route */
+            /** @description IDs of the route paths that draw this route. The points of each one are in /route_paths */
             paths?: string[];
         };
         RouteDetail: components["schemas"]["RouteListItem"] & Record<string, unknown>;
@@ -7969,6 +8127,7 @@ export type KeywordInputRequirement = components['schemas']['KeywordInputRequire
 export type SpecificInput = components['schemas']['SpecificInput'];
 export type BuildingListItem = components['schemas']['BuildingListItem'];
 export type BuildingDetail = components['schemas']['BuildingDetail'];
+export type BuildingsVisibilityRequirement = components['schemas']['BuildingsVisibilityRequirement'];
 export type CooldownListItem = components['schemas']['CooldownListItem'];
 export type CooldownDetail = components['schemas']['CooldownDetail'];
 export type FactionListItem = components['schemas']['FactionListItem'];
@@ -7994,11 +8153,14 @@ export type MaterialItem = components['schemas']['MaterialItem'];
 export type LoreItem = components['schemas']['LoreItem'];
 export type JobBoardsListItem = components['schemas']['JobBoardsListItem'];
 export type JobBoardsDetail = components['schemas']['JobBoardsDetail'];
+export type JobBoardDifficulty = components['schemas']['JobBoardDifficulty'];
+export type JobBoardGoal = components['schemas']['JobBoardGoal'];
 export type KeywordListItem = components['schemas']['KeywordListItem'];
 export type KeywordDetail = components['schemas']['KeywordDetail'];
 export type Keyword = components['schemas']['Keyword'];
 export type LocationListItem = components['schemas']['LocationListItem'];
 export type LocationDetail = components['schemas']['LocationDetail'];
+export type LocationsVisibilityRequirement = components['schemas']['LocationsVisibilityRequirement'];
 export type LootTableListItem = components['schemas']['LootTableListItem'];
 export type LootTableDetail = components['schemas']['LootTableDetail'];
 export type RequirementBonus = components['schemas']['RequirementBonus'];
